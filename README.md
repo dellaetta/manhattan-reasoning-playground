@@ -3,7 +3,7 @@
 Hardware experiments built with the
 [Manhattan Reasoning Gym](https://github.com/ManhattanReasoning/manhattan-reasoning-gym)
 cloud FPGA SDK. Each project pairs an FPGA design written in
-[Amaranth](https://amaranth-lang.org/) with a Python host program.
+Amaranth with a Python host program.
 
 ## Projects
 

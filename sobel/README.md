@@ -1,7 +1,7 @@
 # Sobel edge detection on a cloud FPGA
 
 Sobel edge detection on a 128 x 128 grayscale image, with the per-pixel work
-done in FPGA hardware ([Amaranth](https://amaranth-lang.org/)). The laptop
+done in FPGA hardware (Amaranth). The laptop
 sends the image to the board over the Manhattan Reasoning SDK, reads the edge
 map back, and compares it with an OpenCV reference.
 
