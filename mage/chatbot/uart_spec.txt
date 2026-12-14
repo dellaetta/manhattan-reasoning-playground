@@ -1,0 +1,82 @@
+I would like you to implement a module named TopModule with the following
+interface. All input and output ports are one bit unless otherwise specified.
+
+ - parameter CLKS_PER_BIT (default value 868)
+ - input  clk
+ - input  reset
+ - input  tx_start
+ - input  tx_data (8 bits)
+ - output tx
+ - output tx_busy
+ - output tx_done
+
+Use exactly this module header (same name, parameter, port names, widths,
+and order):
+
+  module TopModule #(
+      parameter CLKS_PER_BIT = 868
+  ) (
+      input  wire       clk,
+      input  wire       reset,
+      input  wire       tx_start,
+      input  wire [7:0] tx_data,
+      output reg        tx,
+      output reg        tx_busy,
+      output reg        tx_done
+  );
+
+The module is a UART transmitter that sends one 8-bit byte using the 8N1
+format: 1 start bit, 8 data bits, no parity bit, and 1 stop bit.
+
+Clocking and reset: All logic is synchronous to the positive edge of clk.
+All three outputs (tx, tx_busy, tx_done) are registered: they change only
+on a rising edge of clk. reset is active-high and synchronous, and it has
+priority over every other input. On any rising edge where reset is 1, the
+module returns to idle: tx becomes 1, tx_busy becomes 0, tx_done becomes 0,
+any transmission in progress is abandoned, and tx_start is ignored.
+
+Idle behavior: When no transmission is in progress, tx is held high (1),
+tx_busy is 0, and tx_done is 0 (except for the single tx_done cycle
+described below).
+
+Starting a transmission: If tx_start is 1 on a rising clock edge while the
+module is idle (and reset is 0), the module captures the value of tx_data
+on that same edge and begins transmitting. Changes to tx_data after that
+edge must not affect the byte being sent. If tx_start is 1 on an edge while
+a transmission is already in progress, it is ignored. tx_start may be held
+high for more than one cycle; only the edge on which the module is idle
+starts a transmission.
+
+Frame format: Call the rising edge on which tx_start is captured edge 0.
+Starting immediately after edge 0, tx outputs the following sequence, with
+each bit held for exactly CLKS_PER_BIT clock cycles:
+  1. Start bit: 0
+  2. Data bits: tx_data[0] first, through tx_data[7] last (LSB first)
+  3. Stop bit: 1
+The whole frame is 10 bits, so it lasts exactly 10 * CLKS_PER_BIT clock
+cycles. Counting cycles after edge 0 starting from 1, bit k of the frame
+(k = 0 for the start bit, k = 1..8 for tx_data[0]..tx_data[7], k = 9 for
+the stop bit) is on tx during cycles k*CLKS_PER_BIT + 1 through
+(k+1)*CLKS_PER_BIT.
+
+tx_busy: tx_busy is 1 during cycles 1 through 10 * CLKS_PER_BIT after
+edge 0 (every cycle in which the start bit, a data bit, or the stop bit is
+being output) and 0 otherwise. In particular, tx_busy is 0 in the cycle
+before edge 0.
+
+tx_done: tx_done is 1 for exactly one clock cycle: cycle
+10 * CLKS_PER_BIT + 1 after edge 0, which is the first cycle after the stop
+bit has been held for its full CLKS_PER_BIT cycles. In that cycle tx_busy
+is 0 and tx is 1. The module counts as idle in that cycle, so if tx_start
+is 1 on the rising edge that ends the tx_done cycle, a new transmission
+starts on that edge (that edge becomes the new edge 0) and tx_done returns
+to 0. Back-to-back bytes therefore have no extra idle cycles between them
+apart from the single tx_done cycle.
+
+The design must be synthesizable and must work correctly for any
+CLKS_PER_BIT value of 2 or greater. Use only constructs supported by
+Icarus Verilog 12 (iverilog -g2012).
+
+Simulation note: to keep simulations short, testbenches should instantiate
+the module with a small CLKS_PER_BIT (for example 4) instead of the default
+868. The design must still be correct for the default value.

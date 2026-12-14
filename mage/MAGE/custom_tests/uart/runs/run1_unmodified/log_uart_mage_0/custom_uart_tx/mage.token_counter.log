@@ -1,0 +1,19 @@
+[2026-12-03 22:05:26,357 - mage.token_counter - INFO] TokenCounterCached count_chat Triggered at temp: 0.85, top_p: 0.95
+[2026-12-03 22:05:56,128 - mage.token_counter - INFO] TokenCounterCached count_chat Triggered at temp: 0.85, top_p: 0.95
+[2026-12-03 22:06:09,551 - mage.token_counter - INFO] TokenCounterCached count_chat Triggered at temp: 0.85, top_p: 0.95
+[2026-12-03 22:06:14,458 - mage.token_counter - INFO] TokenCounterCached count_chat Triggered at temp: 0.85, top_p: 0.95
+[2026-12-03 22:06:43,623 - mage.token_counter - INFO] TokenCounterCached count_chat Triggered at temp: 0.85, top_p: 0.95
+[2026-12-03 22:06:54,703 - mage.token_counter - INFO] TokenCounterCached count_chat Triggered at temp: 0.85, top_p: 0.95
+[2026-12-03 22:07:23,647 - mage.token_counter - INFO] TokenCounterCached count_chat Triggered at temp: 0.85, top_p: 0.95
+[2026-12-03 22:07:32,800 - mage.token_counter - INFO] TokenCounterCached count_chat Triggered at temp: 0.85, top_p: 0.95
+[2026-12-03 22:07:56,623 - mage.token_counter - INFO] TokenCounterCached count_chat Triggered at temp: 0.85, top_p: 0.95
+[2026-12-03 22:08:04,642 - mage.token_counter - INFO] TokenCounterCached count_chat Triggered at temp: 0.85, top_p: 0.95
+[2026-12-03 22:08:18,216 - mage.token_counter - INFO] TokenCounterCached count_achat Triggered at temp: 0.85, top_p: 0.95
+[2026-12-03 22:08:18,217 - mage.token_counter - INFO] TokenCounterCached count_achat Triggered at temp: 0.85, top_p: 0.95
+[2026-12-03 22:08:18,217 - mage.token_counter - INFO] TokenCounterCached count_achat Triggered at temp: 0.85, top_p: 0.95
+[2026-12-03 22:08:18,218 - mage.token_counter - INFO] TokenCounterCached count_achat Triggered at temp: 0.85, top_p: 0.95
+[2026-12-03 22:08:43,147 - mage.token_counter - INFO] Total batch chat time: 24.93s
+[2026-12-03 22:08:43,206 - mage.token_counter - INFO] TokenCounterCached count_chat Triggered at temp: 0.85, top_p: 0.95
+[2026-12-03 22:08:53,779 - mage.token_counter - INFO] TokenCounterCached count_chat Triggered at temp: 0.85, top_p: 0.95
+[2026-12-03 22:09:05,730 - mage.token_counter - INFO] TokenCounterCached count_chat Triggered at temp: 0.85, top_p: 0.95
+[2026-12-03 22:09:16,168 - mage.token_counter - INFO] TokenCounterCached count_chat Triggered at temp: 0.85, top_p: 0.95

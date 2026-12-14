@@ -1,0 +1,12 @@
+%Warning-DECLFILENAME: mage/chatbot/uart.sv:1:8: Filename 'uart' does not match MODULE name: 'TopModule'
+    1 | module TopModule #(
+      |        ^~~~~~~~~
+                       ... For warning description see https://verilator.org/warn/DECLFILENAME?v=5.054
+                       ... Use "/* verilator lint_off DECLFILENAME */" and lint_on around source to disable this message.
+%Warning-WIDTHTRUNC: mage/chatbot/uart.sv:19:22: Operator ASSIGNW expects 4 bits on the Assign RHS, but Assign RHS's DIV generates 32 bits.
+                                                                                                     : ... note: In instance 'TopModule'
+   19 |     assign bit_index = (cycle_count - 1) / CLKS_PER_BIT;
+      |                      ^
+                     ... For warning description see https://verilator.org/warn/WIDTHTRUNC?v=5.054
+                     ... Use "/* verilator lint_off WIDTHTRUNC */" and lint_on around source to disable this message.
+%Error: Exiting due to 2 warning(s)

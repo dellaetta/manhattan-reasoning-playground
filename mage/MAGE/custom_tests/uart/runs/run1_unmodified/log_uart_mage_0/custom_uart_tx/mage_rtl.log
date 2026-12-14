@@ -1,0 +1,21 @@
+Traceback (most recent call last):
+  File "mage/MAGE/src/mage/agent.py", line 246, in _run
+    self.run_instance(spec)
+  File "mage/MAGE/src/mage/agent.py", line 197, in run_instance
+    is_sim_pass, rtl_code = self.rtl_edit.chat(
+                            ^^^^^^^^^^^^^^^^^^^
+  File "mage/MAGE/src/mage/rtl_editor.py", line 412, in chat
+    action_input = self.parse_output(response).action_input
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "mage/MAGE/src/mage/rtl_editor.py", line 347, in parse_output
+    output_json_obj: Dict = json.loads(response.message.content, strict=False)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/envs/mage/lib/python3.11/json/__init__.py", line 359, in loads
+    return cls(**kw).decode(s)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/envs/mage/lib/python3.11/json/decoder.py", line 337, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/envs/mage/lib/python3.11/json/decoder.py", line 355, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)

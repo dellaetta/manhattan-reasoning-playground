@@ -1,0 +1,81 @@
+PHASE 0 single_byte
+[C=2] MISMATCH phase=0 t=100000 cyc=3: got tx=0 busy=1 done=0, expected tx=1 busy=1 done=0
+[C=3] MISMATCH phase=0 t=110000 cyc=4: got tx=0 busy=1 done=0, expected tx=1 busy=1 done=0
+[C=2] MISMATCH phase=0 t=120000 cyc=5: got tx=1 busy=1 done=0, expected tx=0 busy=1 done=0
+[C=4] MISMATCH phase=0 t=120000 cyc=5: got tx=0 busy=1 done=0, expected tx=1 busy=1 done=0
+[C=5] MISMATCH phase=0 t=130000 cyc=6: got tx=0 busy=1 done=0, expected tx=1 busy=1 done=0
+[C=2] MISMATCH phase=0 t=140000 cyc=7: got tx=0 busy=1 done=0, expected tx=1 busy=1 done=0
+[C=3] MISMATCH phase=0 t=140000 cyc=7: got tx=1 busy=1 done=0, expected tx=0 busy=1 done=0
+[C=7] MISMATCH phase=0 t=150000 cyc=8: got tx=0 busy=1 done=0, expected tx=1 busy=1 done=0
+[C=2] MISMATCH phase=0 t=160000 cyc=9: got tx=1 busy=1 done=0, expected tx=0 busy=1 done=0
+[C=4] MISMATCH phase=0 t=160000 cyc=9: got tx=1 busy=1 done=0, expected tx=0 busy=1 done=0
+[C=3] MISMATCH phase=0 t=170000 cyc=10: got tx=0 busy=1 done=0, expected tx=1 busy=1 done=0
+[C=5] MISMATCH phase=0 t=180000 cyc=11: got tx=1 busy=1 done=0, expected tx=0 busy=1 done=0
+[C=2] MISMATCH phase=0 t=200000 cyc=13: got tx=0 busy=1 done=0, expected tx=1 busy=1 done=0
+[C=3] MISMATCH phase=0 t=200000 cyc=13: got tx=1 busy=1 done=0, expected tx=0 busy=1 done=0
+[C=4] MISMATCH phase=0 t=200000 cyc=13: got tx=0 busy=1 done=0, expected tx=1 busy=1 done=0
+[C=7] MISMATCH phase=0 t=220000 cyc=15: got tx=1 busy=1 done=0, expected tx=0 busy=1 done=0
+[C=5] MISMATCH phase=0 t=230000 cyc=16: got tx=0 busy=1 done=0, expected tx=1 busy=1 done=0
+[C=4] MISMATCH phase=0 t=240000 cyc=17: got tx=1 busy=1 done=0, expected tx=0 busy=1 done=0
+[C=3] MISMATCH phase=0 t=260000 cyc=19: got tx=0 busy=1 done=0, expected tx=1 busy=1 done=0
+[C=5] MISMATCH phase=0 t=280000 cyc=21: got tx=1 busy=1 done=0, expected tx=0 busy=1 done=0
+[C=7] MISMATCH phase=0 t=290000 cyc=22: got tx=0 busy=1 done=0, expected tx=1 busy=1 done=0
+[C=4] MISMATCH phase=0 t=320000 cyc=25: got tx=0 busy=1 done=0, expected tx=1 busy=1 done=0
+[C=7] MISMATCH phase=0 t=360000 cyc=29: got tx=1 busy=1 done=0, expected tx=0 busy=1 done=0
+[C=5] MISMATCH phase=0 t=380000 cyc=31: got tx=0 busy=1 done=0, expected tx=1 busy=1 done=0
+[C=7] MISMATCH phase=0 t=500000 cyc=43: got tx=0 busy=1 done=0, expected tx=1 busy=1 done=0
+[C=868] MISMATCH phase=0 t=8760000 cyc=869: got tx=0 busy=1 done=0, expected tx=1 busy=1 done=0
+[C=868] MISMATCH phase=0 t=17440000 cyc=1737: got tx=1 busy=1 done=0, expected tx=0 busy=1 done=0
+[C=868] MISMATCH phase=0 t=26120000 cyc=2605: got tx=0 busy=1 done=0, expected tx=1 busy=1 done=0
+[C=868] MISMATCH phase=0 t=34800000 cyc=3473: got tx=1 busy=1 done=0, expected tx=0 busy=1 done=0
+[C=868] MISMATCH phase=0 t=52160000 cyc=5209: got tx=0 busy=1 done=0, expected tx=1 busy=1 done=0
+PHASE 1 start_held
+PHASE 2 start_while_busy
+PHASE 3 back_to_back
+PHASE 4 reset_mid_frame
+PHASE 5 reset_with_start
+PHASE 6 random
+BENCH C=2 phase=0 cycles=26110 bad=15 tx=9 busy=3 done=6 glitch=0 first_bad=100
+BENCH C=2 phase=1 cycles=8710 bad=5 tx=3 busy=1 done=2 glitch=0 first_bad=261220
+BENCH C=2 phase=2 cycles=8717 bad=5 tx=3 busy=1 done=2 glitch=0 first_bad=348280
+BENCH C=2 phase=3 cycles=34795 bad=12431 tx=11187 busy=1243 done=1244 glitch=0 first_bad=435450
+BENCH C=2 phase=4 cycles=8729 bad=10 tx=8 busy=1 done=2 glitch=0 first_bad=783400
+BENCH C=2 phase=5 cycles=8712 bad=9 tx=7 busy=1 done=2 glitch=0 first_bad=870750
+BENCH C=2 phase=6 cycles=48705 bad=9120 tx=6449 busy=1412 done=2671 glitch=0 first_bad=957960
+BENCH C=3 phase=0 cycles=26110 bad=15 tx=9 busy=3 done=6 glitch=0 first_bad=110
+BENCH C=3 phase=1 cycles=8710 bad=5 tx=3 busy=1 done=2 glitch=0 first_bad=261250
+BENCH C=3 phase=2 cycles=8717 bad=5 tx=3 busy=1 done=2 glitch=0 first_bad=348290
+BENCH C=3 phase=3 cycles=34795 bad=8421 tx=7578 busy=842 done=843 glitch=0 first_bad=435460
+BENCH C=3 phase=4 cycles=8729 bad=9 tx=7 busy=1 done=2 glitch=0 first_bad=783410
+BENCH C=3 phase=5 cycles=8712 bad=9 tx=7 busy=1 done=2 glitch=0 first_bad=870760
+BENCH C=3 phase=6 cycles=48705 bad=6742 tx=4778 busy=1052 done=1964 glitch=0 first_bad=957980
+BENCH C=4 phase=0 cycles=26110 bad=15 tx=9 busy=3 done=6 glitch=0 first_bad=120
+BENCH C=4 phase=1 cycles=8710 bad=5 tx=3 busy=1 done=2 glitch=0 first_bad=261280
+BENCH C=4 phase=2 cycles=8717 bad=5 tx=3 busy=1 done=2 glitch=0 first_bad=348300
+BENCH C=4 phase=3 cycles=34795 bad=6371 tx=5733 busy=637 done=638 glitch=0 first_bad=435470
+BENCH C=4 phase=4 cycles=8729 bad=9 tx=7 busy=1 done=2 glitch=0 first_bad=783420
+BENCH C=4 phase=5 cycles=8712 bad=9 tx=7 busy=1 done=2 glitch=0 first_bad=870770
+BENCH C=4 phase=6 cycles=48705 bad=5355 tx=3803 busy=825 done=1552 glitch=0 first_bad=958000
+BENCH C=5 phase=0 cycles=26110 bad=15 tx=9 busy=3 done=6 glitch=0 first_bad=130
+BENCH C=5 phase=1 cycles=8710 bad=5 tx=3 busy=1 done=2 glitch=0 first_bad=261310
+BENCH C=5 phase=2 cycles=8717 bad=5 tx=3 busy=1 done=2 glitch=0 first_bad=348310
+BENCH C=5 phase=3 cycles=34795 bad=5121 tx=4608 busy=512 done=513 glitch=0 first_bad=435480
+BENCH C=5 phase=4 cycles=8729 bad=9 tx=7 busy=1 done=2 glitch=0 first_bad=783430
+BENCH C=5 phase=5 cycles=8712 bad=9 tx=7 busy=1 done=2 glitch=0 first_bad=870780
+BENCH C=5 phase=6 cycles=48705 bad=4476 tx=3201 busy=687 done=1275 glitch=0 first_bad=958020
+BENCH C=7 phase=0 cycles=26110 bad=15 tx=9 busy=3 done=6 glitch=0 first_bad=150
+BENCH C=7 phase=1 cycles=8710 bad=5 tx=3 busy=1 done=2 glitch=0 first_bad=261370
+BENCH C=7 phase=2 cycles=8717 bad=5 tx=3 busy=1 done=2 glitch=0 first_bad=348330
+BENCH C=7 phase=3 cycles=34795 bad=3681 tx=3312 busy=368 done=369 glitch=0 first_bad=435500
+BENCH C=7 phase=4 cycles=8729 bad=8 tx=6 busy=1 done=2 glitch=0 first_bad=783450
+BENCH C=7 phase=5 cycles=8712 bad=9 tx=7 busy=1 done=2 glitch=0 first_bad=870800
+BENCH C=7 phase=6 cycles=48705 bad=3291 tx=2349 busy=507 done=942 glitch=0 first_bad=958060
+BENCH C=868 phase=0 cycles=26110 bad=15 tx=9 busy=3 done=6 glitch=0 first_bad=8760
+BENCH C=868 phase=1 cycles=8710 bad=5 tx=3 busy=1 done=2 glitch=0 first_bad=287200
+BENCH C=868 phase=2 cycles=8717 bad=5 tx=3 busy=1 done=2 glitch=0 first_bad=356940
+BENCH C=868 phase=3 cycles=34795 bad=41 tx=36 busy=4 done=5 glitch=0 first_bad=444110
+BENCH C=868 phase=4 cycles=8729 bad=7 tx=5 busy=1 done=2 glitch=0 first_bad=800970
+BENCH C=868 phase=5 cycles=8712 bad=9 tx=7 busy=1 done=2 glitch=0 first_bad=879410
+BENCH C=868 phase=6 cycles=48705 bad=27 tx=23 busy=2 done=4 glitch=0 first_bad=1001680
+BENCH_DONE
+mage/benchmark/bench_tb.sv:178: $finish called at 1444782000 (1ps)

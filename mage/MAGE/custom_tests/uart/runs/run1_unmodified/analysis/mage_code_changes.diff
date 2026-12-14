@@ -1,0 +1,93 @@
+diff --git a/src/mage/gen_config.py b/src/mage/gen_config.py
+index 0f69e5c..9504308 100644
+--- a/src/mage/gen_config.py
++++ b/src/mage/gen_config.py
+@@ -13,6 +13,20 @@ from .utils import VertexAnthropicWithCredentials
+ 
+ logger = get_logger(__name__)
+ 
++# The Anthropic Messages API (version 2026-10-21+) rejects temperature/top_p/top_k
++# on every model, and current `anthropic` SDKs no longer accept them in
++# messages.create(). llama-index always sends `temperature`, and MAGE's
++# TokenCounter passes temperature/top_p on each chat, so strip them here.
++_ANTHROPIC_UNSUPPORTED_KWARGS = ("temperature", "top_p", "top_k")
++
++
++class AnthropicNoSampling(Anthropic):
++    def _get_all_kwargs(self, **kwargs):
++        all_kwargs = super()._get_all_kwargs(**kwargs)
++        for key in _ANTHROPIC_UNSUPPORTED_KWARGS:
++            all_kwargs.pop(key, None)
++        return all_kwargs
++
+ 
+ class Config:
+     def __init__(self, file_path=None):
+@@ -42,7 +56,7 @@ def get_llm(**kwargs) -> LLM:
+     provider = provider.lower()
+     if provider == "anthropic":
+         try:
+-            llm: LLM = Anthropic(
++            llm: LLM = AnthropicNoSampling(
+                 model=kwargs["model"],
+                 api_key=cfg["ANTHROPIC_API_KEY"],
+                 max_tokens=kwargs["max_token"],
+diff --git a/src/mage/token_counter.py b/src/mage/token_counter.py
+index 7787fa1..b4a124e 100644
+--- a/src/mage/token_counter.py
++++ b/src/mage/token_counter.py
+@@ -120,7 +120,9 @@ class TokenCounter:
+         self.token_cnts_lock = asyncio.Lock()
+         self.cur_tag = ""
+         self.max_parallel_requests: int = 10
+-        self.enable_reformat_json = isinstance(llm, Vertex)
++        # Claude models also wrap JSON in ```json / ```xml fences or
++        # <output_format> tags, so clean up their output too.
++        self.enable_reformat_json = isinstance(llm, (Vertex, Anthropic))
+         model = llm.metadata.model_name
+         if isinstance(llm, OpenAI):
+             self.encoding = tiktoken.encoding_for_model(model)
+diff --git a/src/mage/utils.py b/src/mage/utils.py
+index 42024e7..9317db8 100644
+--- a/src/mage/utils.py
++++ b/src/mage/utils.py
+@@ -13,21 +13,28 @@ def add_lineno(file_content: str) -> str:
+ 
+ 
+ def reformat_json_string(output: str) -> str:
+-    # in gemini, the output has markdown surrounding the json string
+-    # like ```json ... ```
+-    # we need to remove the markdown
+-    # remove by using regex between ```json and ```
+-    pattern = r"```json(.*?)```"
+-    match = re.search(pattern, output, re.DOTALL)
++    # Some models (Gemini, Claude) surround the JSON with markdown fences like
++    # ```json ... ``` or ```xml ... ```, and sometimes echo the prompt's
++    # <output_format> XML tags around it. Strip those to get the bare JSON.
++    output = output.strip()
++
++    # Remove a markdown fence wrapping the whole response.
++    match = re.match(r"^```[A-Za-z]*\s*\n?(.*?)\n?```$", output, re.DOTALL)
+     if match:
+-        return match.group(1).strip()
++        output = match.group(1).strip()
+ 
+-    pattern = r"```xml(.*?)```"
+-    match = re.search(pattern, output, re.DOTALL)
++    # Unwrap <output_format>...</output_format> if the model echoed the tags.
++    match = re.search(r"<output_format>(.*)</output_format>", output, re.DOTALL)
+     if match:
+-        return match.group(1).strip()
++        output = match.group(1).strip()
++
++    # Drop anything else (e.g. <?xml ...?> or <output>) around the JSON object.
++    if not output.startswith("{"):
++        start, end = output.find("{"), output.rfind("}")
++        if start != -1 and end > start:
++            output = output[start : end + 1]
+ 
+-    return output.strip()
++    return output
+ 
+ 
+ class VertexAnthropicWithCredentials(Anthropic):

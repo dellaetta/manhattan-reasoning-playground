@@ -1,0 +1,1440 @@
+[2026-12-04 15:21:47,244 - mage.agent - INFO] No golden testbench provided
+[2026-12-04 15:22:18,323 - mage.agent - INFO] Initial tb:
+[2026-12-04 15:22:18,323 - mage.agent - INFO] module TopModule_tb();
+    // Parameters
+    parameter CLKS_PER_BIT = 4;
+    parameter CLK_PERIOD = 10;
+
+    // Signal declarations
+    logic       clk;
+    logic       reset;
+    logic       tx_start;
+    logic [7:0] tx_data;
+    logic       tx;
+    logic       tx_busy;
+    logic       tx_done;
+
+    // Expected outputs
+    logic       expected_tx;
+    logic       expected_tx_busy;
+    logic       expected_tx_done;
+
+    // Queue for debugging
+    logic [7:0] tx_data_queue [$];
+    logic       tx_start_queue [$];
+    logic       reset_queue [$];
+    logic       tx_queue [$];
+    logic       tx_busy_queue [$];
+    logic       tx_done_queue [$];
+    logic       exp_tx_queue [$];
+    logic       exp_tx_busy_queue [$];
+    logic       exp_tx_done_queue [$];
+    longint     cycle_queue [$];
+
+    localparam MAX_QUEUE_SIZE = 10;
+    int mismatch_count = 0;
+    longint cycle_count = 0;
+    logic first_mismatch_printed = 0;
+
+    // Instantiate DUT
+    TopModule #(
+        .CLKS_PER_BIT(CLKS_PER_BIT)
+    ) dut (
+        .clk(clk),
+        .reset(reset),
+        .tx_start(tx_start),
+        .tx_data(tx_data),
+        .tx(tx),
+        .tx_busy(tx_busy),
+        .tx_done(tx_done)
+    );
+
+    // Clock generation
+    initial begin
+        clk = 0;
+        forever #(CLK_PERIOD/2) clk = ~clk;
+    end
+
+    // Expected output calculation
+    logic [9:0] frame_bits;
+    logic [9:0] frame_bit_index;
+    logic [19:0] cycle_in_frame;
+    logic transmission_active;
+    logic [7:0] captured_data;
+    logic start_transmission;
+
+    always @(*) begin
+        // Frame format: start_bit (0), data[0..7], stop_bit (1)
+        frame_bits = {1'b1, captured_data[7:0], 1'b0};
+        
+        if (transmission_active && cycle_in_frame < (10 * CLKS_PER_BIT)) begin
+            frame_bit_index = cycle_in_frame / CLKS_PER_BIT;
+            expected_tx = frame_bits[9 - frame_bit_index];
+            expected_tx_busy = 1;
+            expected_tx_done = 0;
+        end else if (transmission_active && cycle_in_frame == (10 * CLKS_PER_BIT)) begin
+            expected_tx = 1;
+            expected_tx_busy = 0;
+            expected_tx_done = 1;
+        end else begin
+            expected_tx = 1;
+            expected_tx_busy = 0;
+            expected_tx_done = 0;
+        end
+    end
+
+    // Track transmission state
+    always @(posedge clk) begin
+        if (reset) begin
+            transmission_active <= 0;
+            cycle_in_frame <= 0;
+            captured_data <= 0;
+            start_transmission <= 0;
+        end else begin
+            start_transmission <= 0;
+            if (!transmission_active && tx_start) begin
+                transmission_active <= 1;
+                cycle_in_frame <= 0;
+                captured_data <= tx_data;
+                start_transmission <= 1;
+            end else if (transmission_active) begin
+                cycle_in_frame <= cycle_in_frame + 1;
+                if (cycle_in_frame == (10 * CLKS_PER_BIT)) begin
+                    if (tx_start) begin
+                        // Back-to-back transmission
+                        cycle_in_frame <= 0;
+                        captured_data <= tx_data;
+                        start_transmission <= 1;
+                    end else begin
+                        transmission_active <= 0;
+                        cycle_in_frame <= 0;
+                    end
+                end
+            end
+        end
+    end
+
+    // Monitor and check outputs
+    always @(negedge clk) begin
+        cycle_count = cycle_count + 1;
+        
+        // Push to queues
+        if (tx_data_queue.size() >= MAX_QUEUE_SIZE) begin
+            tx_data_queue.delete(0);
+            tx_start_queue.delete(0);
+            reset_queue.delete(0);
+            tx_queue.delete(0);
+            tx_busy_queue.delete(0);
+            tx_done_queue.delete(0);
+            exp_tx_queue.delete(0);
+            exp_tx_busy_queue.delete(0);
+            exp_tx_done_queue.delete(0);
+            cycle_queue.delete(0);
+        end
+
+        tx_data_queue.push_back(tx_data);
+        tx_start_queue.push_back(tx_start);
+        reset_queue.push_back(reset);
+        tx_queue.push_back(tx);
+        tx_busy_queue.push_back(tx_busy);
+        tx_done_queue.push_back(tx_done);
+        exp_tx_queue.push_back(expected_tx);
+        exp_tx_busy_queue.push_back(expected_tx_busy);
+        exp_tx_done_queue.push_back(expected_tx_done);
+        cycle_queue.push_back(cycle_count);
+
+        // Check for mismatches
+        if ((tx !== expected_tx) || (tx_busy !== expected_tx_busy) || (tx_done !== expected_tx_done)) begin
+            mismatch_count++;
+            if (!first_mismatch_printed) begin
+                first_mismatch_printed = 1;
+                $display("\n=== FIRST MISMATCH DETECTED ===");
+                $display("Mismatch at time %0t, cycle %0d", $time, cycle_count);
+                $display("\nLast %0d cycles of simulation:", tx_data_queue.size());
+                for (int i = 0; i < tx_data_queue.size(); i++) begin
+                    $display("Cycle %0d (time %0d):", cycle_queue[i], cycle_queue[i] * CLK_PERIOD);
+                    $display("  Inputs: reset=%b, tx_start=%b, tx_data=%h (binary: %b)",
+                             reset_queue[i], tx_start_queue[i], tx_data_queue[i], tx_data_queue[i]);
+                    if (tx_queue[i] === exp_tx_queue[i] && 
+                        tx_busy_queue[i] === exp_tx_busy_queue[i] && 
+                        tx_done_queue[i] === exp_tx_done_queue[i]) begin
+                        $display("  Match: tx=%b, tx_busy=%b, tx_done=%b",
+                                 tx_queue[i], tx_busy_queue[i], tx_done_queue[i]);
+                    end else begin
+                        $display("  MISMATCH:");
+                        if (tx_queue[i] !== exp_tx_queue[i])
+                            $display("    tx: got %b, expected %b", tx_queue[i], exp_tx_queue[i]);
+                        if (tx_busy_queue[i] !== exp_tx_busy_queue[i])
+                            $display("    tx_busy: got %b, expected %b", tx_busy_queue[i], exp_tx_busy_queue[i]);
+                        if (tx_done_queue[i] !== exp_tx_done_queue[i])
+                            $display("    tx_done: got %b, expected %b", tx_done_queue[i], exp_tx_done_queue[i]);
+                    end
+                end
+                $display("\n");
+            end
+        end else begin
+            $display("Cycle %0d (time %0t): Match - reset=%b, tx_start=%b, tx_data=%h, tx=%b, tx_busy=%b, tx_done=%b",
+                     cycle_count, $time, reset, tx_start, tx_data, tx, tx_busy, tx_done);
+        end
+    end
+
+    // Test stimulus
+    initial begin
+        // Initialize
+        reset = 1;
+        tx_start = 0;
+        tx_data = 0;
+
+        // Reset for a few cycles
+        repeat(3) @(posedge clk);
+        reset = 0;
+        @(posedge clk);
+
+        $display("\n=== Test 1: Single transmission ===");
+        tx_data = 8'hA5;  // 10100101
+        tx_start = 1;
+        @(posedge clk);
+        tx_start = 0;
+        // Wait for transmission to complete (10 bits * CLKS_PER_BIT + 1 for tx_done)
+        repeat(10 * CLKS_PER_BIT + 2) @(posedge clk);
+
+        $display("\n=== Test 2: Back-to-back transmission ===");
+        tx_data = 8'h55;  // 01010101
+        tx_start = 1;
+        @(posedge clk);
+        tx_start = 0;
+        // Let it transmit almost to completion
+        repeat(10 * CLKS_PER_BIT) @(posedge clk);
+        // Start new transmission while in tx_done cycle
+        tx_data = 8'h3C;  // 00111100
+        tx_start = 1;
+        @(posedge clk);
+        tx_start = 0;
+        repeat(10 * CLKS_PER_BIT + 2) @(posedge clk);
+
+        $display("\n=== Test 3: Reset during transmission ===");
+        tx_data = 8'hFF;
+        tx_start = 1;
+        @(posedge clk);
+        tx_start = 0;
+        // Let it transmit a bit
+        repeat(5 * CLKS_PER_BIT) @(posedge clk);
+        // Apply reset
+        reset = 1;
+        @(posedge clk);
+        reset = 0;
+        @(posedge clk);
+
+        $display("\n=== Test 4: Verify idle state ===");
+        repeat(5) @(posedge clk);
+
+        // End simulation
+        #(CLK_PERIOD);
+        if (mismatch_count == 0) begin
+            $display("\n=== SIMULATION PASSED ===");
+        end else begin
+            $display("\n=== SIMULATION FAILED - %0d MISMATCHES DETECTED, FIRST AT TIME", mismatch_count);
+        end
+        $finish;
+    end
+
+endmodule
+[2026-12-04 15:22:18,323 - mage.agent - INFO] Initial if:
+[2026-12-04 15:22:18,323 - mage.agent - INFO] module TopModule #(
+    parameter CLKS_PER_BIT = 868
+) (
+    input  wire       clk,
+    input  wire       reset,
+    input  wire       tx_start,
+    input  wire [7:0] tx_data,
+    output reg        tx,
+    output reg        tx_busy,
+    output reg        tx_done
+);
+[2026-12-04 15:22:18,324 - mage.agent - INFO] I would like you to implement a module named TopModule with the following
+interface. All input and output ports are one bit unless otherwise specified.
+
+ - parameter CLKS_PER_BIT (default value 868)
+ - input  clk
+ - input  reset
+ - input  tx_start
+ - input  tx_data (8 bits)
+ - output tx
+ - output tx_busy
+ - output tx_done
+
+Use exactly this module header (same name, parameter, port names, widths,
+and order):
+
+  module TopModule #(
+      parameter CLKS_PER_BIT = 868
+  ) (
+      input  wire       clk,
+      input  wire       reset,
+      input  wire       tx_start,
+      input  wire [7:0] tx_data,
+      output reg        tx,
+      output reg        tx_busy,
+      output reg        tx_done
+  );
+
+The module is a UART transmitter that sends one 8-bit byte using the 8N1
+format: 1 start bit, 8 data bits, no parity bit, and 1 stop bit.
+
+Clocking and reset: All logic is synchronous to the positive edge of clk.
+All three outputs (tx, tx_busy, tx_done) are registered: they change only
+on a rising edge of clk. reset is active-high and synchronous, and it has
+priority over every other input. On any rising edge where reset is 1, the
+module returns to idle: tx becomes 1, tx_busy becomes 0, tx_done becomes 0,
+any transmission in progress is abandoned, and tx_start is ignored.
+
+Idle behavior: When no transmission is in progress, tx is held high (1),
+tx_busy is 0, and tx_done is 0 (except for the single tx_done cycle
+described below).
+
+Starting a transmission: If tx_start is 1 on a rising clock edge while the
+module is idle (and reset is 0), the module captures the value of tx_data
+on that same edge and begins transmitting. Changes to tx_data after that
+edge must not affect the byte being sent. If tx_start is 1 on an edge while
+a transmission is already in progress, it is ignored. tx_start may be held
+high for more than one cycle; only the edge on which the module is idle
+starts a transmission.
+
+Frame format: Call the rising edge on which tx_start is captured edge 0.
+Starting immediately after edge 0, tx outputs the following sequence, with
+each bit held for exactly CLKS_PER_BIT clock cycles:
+  1. Start bit: 0
+  2. Data bits: tx_data[0] first, through tx_data[7] last (LSB first)
+  3. Stop bit: 1
+The whole frame is 10 bits, so it lasts exactly 10 * CLKS_PER_BIT clock
+cycles. Counting cycles after edge 0 starting from 1, bit k of the frame
+(k = 0 for the start bit, k = 1..8 for tx_data[0]..tx_data[7], k = 9 for
+the stop bit) is on tx during cycles k*CLKS_PER_BIT + 1 through
+(k+1)*CLKS_PER_BIT.
+
+tx_busy: tx_busy is 1 during cycles 1 through 10 * CLKS_PER_BIT after
+edge 0 (every cycle in which the start bit, a data bit, or the stop bit is
+being output) and 0 otherwise. In particular, tx_busy is 0 in the cycle
+before edge 0.
+
+tx_done: tx_done is 1 for exactly one clock cycle: cycle
+10 * CLKS_PER_BIT + 1 after edge 0, which is the first cycle after the stop
+bit has been held for its full CLKS_PER_BIT cycles. In that cycle tx_busy
+is 0 and tx is 1. The module counts as idle in that cycle, so if tx_start
+is 1 on the rising edge that ends the tx_done cycle, a new transmission
+starts on that edge (that edge becomes the new edge 0) and tx_done returns
+to 0. Back-to-back bytes therefore have no extra idle cycles between them
+apart from the single tx_done cycle.
+
+The design must be synthesizable and must work correctly for any
+CLKS_PER_BIT value of 2 or greater. Use only constructs supported by
+Icarus Verilog 12 (iverilog -g2012).
+
+Simulation note: to keep simulations short, testbenches should instantiate
+the module with a small CLKS_PER_BIT (for example 4) instead of the default
+868. The design must still be correct for the default value.
+
+[2026-12-04 15:22:36,536 - mage.agent - INFO] Initial rtl:
+[2026-12-04 15:22:36,536 - mage.agent - INFO] module TopModule #(
+    parameter CLKS_PER_BIT = 868
+) (
+    input  wire       clk,
+    input  wire       reset,
+    input  wire       tx_start,
+    input  wire [7:0] tx_data,
+    output reg        tx,
+    output reg        tx_busy,
+    output reg        tx_done
+);
+
+    // Internal signals and registers
+    logic transmission_active;
+    logic [7:0] captured_data;
+    logic [19:0] cycle_counter;  // Large enough to hold 10 * CLKS_PER_BIT
+    logic [3:0] bit_index;  // Which of the 10 bits we're on (0-9)
+    logic [9:0] frame_bits;  // Frame: {stop_bit, data[7:0], start_bit}
+    logic current_bit;
+    logic at_end_of_frame;
+
+    // Initialize registers
+    initial begin
+        transmission_active = 1'b0;
+        captured_data = 8'h00;
+        cycle_counter = 20'h00000;
+    end
+
+    // Combinational logic: construct frame and extract current bit
+    always @(*) begin
+        // Frame format: bit 9 is stop (1), bits 8-1 are data[7:0], bit 0 is start (0)
+        frame_bits = {1'b1, captured_data[7:0], 1'b0};
+        
+        // Calculate which bit we're currently outputting
+        bit_index = cycle_counter / CLKS_PER_BIT;
+        
+        // Extract the current bit (bit 9 down to bit 0)
+        current_bit = frame_bits[bit_index];
+        
+        // Check if we're at the end of the frame (cycle 10*CLKS_PER_BIT)
+        at_end_of_frame = (cycle_counter == (10 * CLKS_PER_BIT));
+    end
+
+    // Sequential logic: state machine and counter
+    always @(posedge clk) begin
+        if (reset) begin
+            // Reset to idle state
+            transmission_active <= 1'b0;
+            cycle_counter <= 20'h00000;
+            captured_data <= 8'h00;
+            tx <= 1'b1;
+            tx_busy <= 1'b0;
+            tx_done <= 1'b0;
+        end else begin
+            // Default: not done and idle tx output
+            tx_done <= 1'b0;
+            
+            if (!transmission_active) begin
+                // Idle state
+                tx <= 1'b1;
+                tx_busy <= 1'b0;
+                
+                // Start new transmission if requested
+                if (tx_start) begin
+                    transmission_active <= 1'b1;
+                    cycle_counter <= 20'h00000;
+                    captured_data <= tx_data;
+                    tx_busy <= 1'b1;
+                    tx <= frame_bits[0];  // Output start bit (0)
+                end
+            end else begin
+                // Transmission in progress
+                tx_busy <= 1'b1;
+                tx <= current_bit;
+                
+                if (at_end_of_frame) begin
+                    // End of frame reached
+                    // Set tx_done for one cycle
+                    tx_done <= 1'b1;
+                    tx_busy <= 1'b0;
+                    tx <= 1'b1;
+                    
+                    if (tx_start) begin
+                        // Back-to-back transmission: immediately start new one
+                        transmission_active <= 1'b1;
+                        cycle_counter <= 20'h00000;
+                        captured_data <= tx_data;
+                        tx_busy <= 1'b1;
+                        tx_done <= 1'b0;
+                        tx <= frame_bits[0];  // Start bit for new frame
+                    end else begin
+                        // Return to idle
+                        transmission_active <= 1'b0;
+                        cycle_counter <= 20'h00000;
+                    end
+                end else begin
+                    // Continue transmission: increment counter
+                    cycle_counter <= cycle_counter + 1'b1;
+                end
+            end
+        end
+    end
+
+endmodule
+[2026-12-04 15:22:46,084 - mage.agent - INFO] Fallback from display queue to display moment
+[2026-12-04 15:23:14,484 - mage.agent - INFO] Revised tb:
+[2026-12-04 15:23:14,485 - mage.agent - INFO] module TopModule_tb();
+    // Parameters
+    parameter CLKS_PER_BIT = 4;
+    parameter CLK_PERIOD = 10;
+
+    // Signal declarations
+    logic clk;
+    logic reset;
+    logic tx_start;
+    logic [7:0] tx_data;
+    logic tx;
+    logic tx_busy;
+    logic tx_done;
+
+    // Expected signals
+    logic expected_tx;
+    logic expected_tx_busy;
+    logic expected_tx_done;
+
+    // Test tracking
+    int mismatch_count = 0;
+    int first_mismatch_time = 0;
+    logic first_mismatch_recorded = 0;
+
+    // DUT instantiation
+    TopModule #(
+        .CLKS_PER_BIT(CLKS_PER_BIT)
+    ) dut (
+        .clk(clk),
+        .reset(reset),
+        .tx_start(tx_start),
+        .tx_data(tx_data),
+        .tx(tx),
+        .tx_busy(tx_busy),
+        .tx_done(tx_done)
+    );
+
+    // Clock generation
+    initial begin
+        clk = 0;
+        forever #(CLK_PERIOD/2) clk = ~clk;
+    end
+
+    // Main test stimulus
+    initial begin
+        // Initialize
+        reset = 1;
+        tx_start = 0;
+        tx_data = 8'h00;
+        mismatch_count = 0;
+        first_mismatch_recorded = 0;
+
+        // Reset for a few cycles
+        repeat(3) @(posedge clk);
+        reset = 0;
+        @(posedge clk);
+
+        // Test Case 1: Single byte transmission (0xA5 = 10100101)
+        $display("\n=== Test Case 1: Single Byte Transmission (0xA5) ===");
+        tx_data = 8'hA5;
+        tx_start = 1;
+        @(posedge clk);
+        tx_start = 0;
+        // Wait for transmission to complete (10 bits * CLKS_PER_BIT + 1)
+        repeat(10 * CLKS_PER_BIT + 2) @(posedge clk);
+
+        // Test Case 2: Idle check
+        $display("\n=== Test Case 2: Idle Behavior ===");
+        repeat(5) @(posedge clk);
+
+        // Test Case 3: Back-to-back transmission
+        $display("\n=== Test Case 3: Back-to-Back Transmissions ===");
+        tx_data = 8'h55;
+        tx_start = 1;
+        @(posedge clk);
+        tx_start = 0;
+        repeat(10 * CLKS_PER_BIT + 2) @(posedge clk);
+
+        // Start second transmission immediately
+        tx_data = 8'h3C;
+        tx_start = 1;
+        @(posedge clk);
+        tx_start = 0;
+        repeat(10 * CLKS_PER_BIT + 2) @(posedge clk);
+
+        // Test Case 4: Reset during transmission
+        $display("\n=== Test Case 4: Reset During Transmission ===");
+        tx_data = 8'hFF;
+        tx_start = 1;
+        @(posedge clk);
+        tx_start = 0;
+        // Wait halfway through transmission
+        repeat(5 * CLKS_PER_BIT) @(posedge clk);
+        reset = 1;
+        @(posedge clk);
+        reset = 0;
+        @(posedge clk);
+        repeat(5) @(posedge clk);
+
+        // Test Case 5: tx_start held high during transmission
+        $display("\n=== Test Case 5: tx_start Held High ===");
+        tx_data = 8'h00;
+        tx_start = 1;
+        @(posedge clk);
+        // Keep tx_start high
+        repeat(10 * CLKS_PER_BIT + 3) @(posedge clk);
+        tx_start = 0;
+        repeat(5) @(posedge clk);
+
+        // End simulation
+        #(CLK_PERIOD);
+        final_check();
+        $finish;
+    end
+
+    // Output checking on negedge
+    always @(negedge clk) begin
+        check_output();
+    end
+
+    // Task to check outputs
+    task check_output();
+        logic mismatch_found = 0;
+
+        if (tx !== expected_tx) begin
+            mismatch_found = 1;
+        end
+        if (tx_busy !== expected_tx_busy) begin
+            mismatch_found = 1;
+        end
+        if (tx_done !== expected_tx_done) begin
+            mismatch_found = 1;
+        end
+
+        if (mismatch_found) begin
+            mismatch_count++;
+            if (!first_mismatch_recorded) begin
+                first_mismatch_time = $time;
+                first_mismatch_recorded = 1;
+                $display("\n*** FIRST MISMATCH AT TIME %0t ***", $time);
+            end
+            $display("Time %0t: Mismatch detected!", $time);
+            $display("  Inputs: reset=%b, tx_start=%b, tx_data=0x%02h (0b%08b)", 
+                    reset, tx_start, tx_data, tx_data);
+            $display("  Expected: tx=%b, tx_busy=%b, tx_done=%b", 
+                    expected_tx, expected_tx_busy, expected_tx_done);
+            $display("  Actual:   tx=%b, tx_busy=%b, tx_done=%b", 
+                    tx, tx_busy, tx_done);
+        end else begin
+            $display("Time %0t: Match! tx=%b, tx_busy=%b, tx_done=%b", 
+                    $time, tx, tx_busy, tx_done);
+        end
+    endtask
+
+    // Task for final results
+    task final_check();
+        if (mismatch_count == 0) begin
+            $display("\n========================================");
+            $display("SIMULATION PASSED");
+            $display("========================================");
+        end else begin
+            $display("\n========================================");
+            $display("SIMULATION FAILED - %0d MISMATCHES DETECTED, FIRST AT TIME %0t",
+                    mismatch_count, first_mismatch_time);
+            $display("========================================");
+        end
+    endtask
+
+    // Model to generate expected outputs
+    logic [15:0] bit_counter = 0;  // Counter within current transmission
+    logic [7:0] tx_data_captured = 0;  // Captured data
+    logic transmitting = 0;  // Currently transmitting
+
+    always @(posedge clk) begin
+        if (reset) begin
+            bit_counter = 0;
+            transmitting = 0;
+            expected_tx = 1;
+            expected_tx_busy = 0;
+            expected_tx_done = 0;
+            tx_data_captured = 0;
+        end else begin
+            if (!transmitting) begin
+                // Idle state
+                expected_tx = 1;
+                expected_tx_busy = 0;
+                expected_tx_done = 0;
+
+                // Check for start of transmission
+                if (tx_start) begin
+                    transmitting = 1;
+                    bit_counter = 1;  // Start counting from cycle 1
+                    tx_data_captured = tx_data;
+                end
+            end else begin
+                // Transmitting state
+                bit_counter = bit_counter + 1;
+                expected_tx_done = 0;
+
+                // Calculate which bit we're on
+                logic [3:0] bit_index = (bit_counter - 1) / CLKS_PER_BIT;
+                logic [15:0] cycle_in_bit = (bit_counter - 1) % CLKS_PER_BIT;
+
+                // Set tx_busy for cycles 1 through 10*CLKS_PER_BIT
+                if (bit_counter <= 10 * CLKS_PER_BIT) begin
+                    expected_tx_busy = 1;
+                end else begin
+                    expected_tx_busy = 0;
+                end
+
+                // Output the appropriate bit
+                if (bit_index == 0) begin
+                    // Start bit
+                    expected_tx = 0;
+                end else if (bit_index >= 1 && bit_index <= 8) begin
+                    // Data bits (LSB first)
+                    expected_tx = tx_data_captured[bit_index - 1];
+                end else if (bit_index == 9) begin
+                    // Stop bit
+                    expected_tx = 1;
+                end
+
+                // Check if transmission is complete
+                if (bit_counter == 10 * CLKS_PER_BIT + 1) begin
+                    expected_tx_done = 1;
+                    transmitting = 0;
+                    bit_counter = 0;
+                end
+            end
+        end
+    end
+
+endmodule
+[2026-12-04 15:23:50,638 - mage.agent - INFO] Revised tb:
+[2026-12-04 15:23:50,639 - mage.agent - INFO] `timescale 1ns/1ps
+
+module TopModule_tb();
+    // Parameters
+    parameter CLKS_PER_BIT = 4;
+    parameter CLK_PERIOD = 10;
+
+    // Signal declarations
+    wire       clk;
+    reg        reset;
+    reg        tx_start;
+    reg  [7:0] tx_data;
+    wire       tx;
+    wire       tx_busy;
+    wire       tx_done;
+
+    // Expected signals
+    reg        expected_tx;
+    reg        expected_tx_busy;
+    reg        expected_tx_done;
+
+    // Test tracking
+    int        mismatch_count = 0;
+    int        first_mismatch_time = 0;
+    reg        first_mismatch_recorded = 0;
+
+    // DUT instantiation
+    TopModule #(
+        .CLKS_PER_BIT(CLKS_PER_BIT)
+    ) dut (
+        .clk(clk),
+        .reset(reset),
+        .tx_start(tx_start),
+        .tx_data(tx_data),
+        .tx(tx),
+        .tx_busy(tx_busy),
+        .tx_done(tx_done)
+    );
+
+    // Clock generation
+    reg clk_reg = 0;
+    assign clk = clk_reg;
+    initial begin
+        forever #(CLK_PERIOD/2) clk_reg = ~clk_reg;
+    end
+
+    // Model state
+    reg  transmitting = 0;
+    reg  [7:0] tx_data_captured = 0;
+    reg  [15:0] cycle_counter = 0;  // Cycle counter from start of transmission
+
+    // Main test stimulus
+    initial begin
+        // Initialize
+        reset = 1;
+        tx_start = 0;
+        tx_data = 8'h00;
+        mismatch_count = 0;
+        first_mismatch_recorded = 0;
+        transmitting = 0;
+        cycle_counter = 0;
+
+        // Reset for a few cycles
+        repeat(3) @(posedge clk);
+        reset = 0;
+        @(posedge clk);
+
+        // Test Case 1: Single byte transmission (0xA5 = 10100101)
+        $display("\n=== Test Case 1: Single Byte Transmission (0xA5) ===");
+        tx_data = 8'hA5;
+        tx_start = 1;
+        @(posedge clk);
+        tx_start = 0;
+        // Wait for transmission to complete
+        repeat(10 * CLKS_PER_BIT + 2) @(posedge clk);
+
+        // Test Case 2: Idle check
+        $display("\n=== Test Case 2: Idle Behavior ===");
+        repeat(5) @(posedge clk);
+
+        // Test Case 3: Back-to-back transmission
+        $display("\n=== Test Case 3: Back-to-Back Transmissions ===");
+        tx_data = 8'h55;
+        tx_start = 1;
+        @(posedge clk);
+        tx_start = 0;
+        repeat(10 * CLKS_PER_BIT + 2) @(posedge clk);
+
+        // Start second transmission immediately
+        tx_data = 8'h3C;
+        tx_start = 1;
+        @(posedge clk);
+        tx_start = 0;
+        repeat(10 * CLKS_PER_BIT + 2) @(posedge clk);
+
+        // Test Case 4: Reset during transmission
+        $display("\n=== Test Case 4: Reset During Transmission ===");
+        tx_data = 8'hFF;
+        tx_start = 1;
+        @(posedge clk);
+        tx_start = 0;
+        // Wait halfway through transmission
+        repeat(5 * CLKS_PER_BIT) @(posedge clk);
+        reset = 1;
+        @(posedge clk);
+        reset = 0;
+        @(posedge clk);
+        repeat(5) @(posedge clk);
+
+        // Test Case 5: tx_start held high during transmission
+        $display("\n=== Test Case 5: tx_start Held High ===");
+        tx_data = 8'h00;
+        tx_start = 1;
+        @(posedge clk);
+        // Keep tx_start high
+        repeat(10 * CLKS_PER_BIT + 3) @(posedge clk);
+        tx_start = 0;
+        repeat(5) @(posedge clk);
+
+        // End simulation
+        #(CLK_PERIOD);
+        final_check();
+        $finish;
+    end
+
+    // Model to generate expected outputs
+    always @(posedge clk) begin
+        if (reset) begin
+            cycle_counter = 0;
+            transmitting = 0;
+            expected_tx = 1;
+            expected_tx_busy = 0;
+            expected_tx_done = 0;
+            tx_data_captured = 0;
+        end else begin
+            if (!transmitting) begin
+                // Idle state
+                expected_tx = 1;
+                expected_tx_busy = 0;
+                expected_tx_done = 0;
+
+                // Check for start of transmission
+                if (tx_start) begin
+                    transmitting = 1;
+                    cycle_counter = 1;  // Start counting from cycle 1
+                    tx_data_captured = tx_data;
+                end
+            end else begin
+                // Transmitting state - update outputs based on current cycle
+                expected_tx_done = 0;
+
+                // Calculate which bit we're on (0-9)
+                reg [3:0] bit_index;
+                bit_index = cycle_counter / CLKS_PER_BIT;
+
+                // Set tx_busy for cycles 1 through 10*CLKS_PER_BIT
+                if (cycle_counter <= 10 * CLKS_PER_BIT) begin
+                    expected_tx_busy = 1;
+                end else begin
+                    expected_tx_busy = 0;
+                end
+
+                // Output the appropriate bit
+                if (bit_index == 0) begin
+                    // Start bit
+                    expected_tx = 0;
+                end else if (bit_index >= 1 && bit_index <= 8) begin
+                    // Data bits (LSB first)
+                    expected_tx = tx_data_captured[bit_index - 1];
+                end else if (bit_index == 9) begin
+                    // Stop bit
+                    expected_tx = 1;
+                end else begin
+                    // Should not reach here
+                    expected_tx = 1;
+                end
+
+                // Check if transmission is complete (at cycle 10*CLKS_PER_BIT + 1)
+                if (cycle_counter == 10 * CLKS_PER_BIT) begin
+                    // Next cycle will be tx_done cycle
+                    cycle_counter = cycle_counter + 1;
+                end else if (cycle_counter == 10 * CLKS_PER_BIT + 1) begin
+                    expected_tx_done = 1;
+                    expected_tx_busy = 0;
+                    expected_tx = 1;
+                    transmitting = 0;
+                    cycle_counter = 0;
+                    // Check if new transmission starts on this cycle
+                    if (tx_start) begin
+                        transmitting = 1;
+                        cycle_counter = 1;
+                        tx_data_captured = tx_data;
+                        expected_tx_done = 0;
+                        expected_tx_busy = 1;
+                    end
+                end else begin
+                    cycle_counter = cycle_counter + 1;
+                end
+            end
+        end
+    end
+
+    // Output checking on negedge
+    always @(negedge clk) begin
+        check_output();
+    end
+
+    // Task to check outputs
+    task check_output();
+        reg mismatch_found;
+        mismatch_found = 0;
+
+        if (tx !== expected_tx) begin
+            mismatch_found = 1;
+        end
+        if (tx_busy !== expected_tx_busy) begin
+            mismatch_found = 1;
+        end
+        if (tx_done !== expected_tx_done) begin
+            mismatch_found = 1;
+        end
+
+        if (mismatch_found) begin
+            mismatch_count = mismatch_count + 1;
+            if (!first_mismatch_recorded) begin
+                first_mismatch_time = $time;
+                first_mismatch_recorded = 1;
+                $display("\n*** FIRST MISMATCH AT TIME %0t ***", $time);
+            end
+            $display("Time %0t: Mismatch detected!", $time);
+            $display("  Inputs: reset=%b, tx_start=%b, tx_data=0x%02h (0b%08b)", 
+                    reset, tx_start, tx_data, tx_data);
+            $display("  Expected: tx=%b, tx_busy=%b, tx_done=%b", 
+                    expected_tx, expected_tx_busy, expected_tx_done);
+            $display("  Actual:   tx=%b, tx_busy=%b, tx_done=%b", 
+                    tx, tx_busy, tx_done);
+        end else begin
+            $display("Time %0t: Match! tx=%b, tx_busy=%b, tx_done=%b", 
+                    $time, tx, tx_busy, tx_done);
+        end
+    endtask
+
+    // Task for final results
+    task final_check();
+        if (mismatch_count == 0) begin
+            $display("\n========================================");
+            $display("SIMULATION PASSED");
+            $display("========================================");
+        end else begin
+            $display("\n========================================");
+            $display("SIMULATION FAILED - %0d MISMATCHES DETECTED, FIRST AT TIME %0t",
+                    mismatch_count, first_mismatch_time);
+            $display("========================================");
+        end
+    endtask
+
+endmodule
+[2026-12-04 15:24:27,876 - mage.agent - INFO] Revised tb:
+[2026-12-04 15:24:27,876 - mage.agent - INFO] `timescale 1ns/1ps
+
+module TopModule_tb();
+    // Parameters
+    parameter CLKS_PER_BIT = 4;
+    parameter CLK_PERIOD = 10;
+
+    // Signal declarations
+    reg        clk;
+    reg        reset;
+    reg        tx_start;
+    reg  [7:0] tx_data;
+    wire       tx;
+    wire       tx_busy;
+    wire       tx_done;
+
+    // Expected signals
+    reg        expected_tx;
+    reg        expected_tx_busy;
+    reg        expected_tx_done;
+
+    // Test tracking
+    integer    mismatch_count;
+    integer    first_mismatch_time;
+    reg        first_mismatch_recorded;
+
+    // Model state variables (declared at module scope)
+    reg        transmitting;
+    reg  [7:0] tx_data_captured;
+    reg  [31:0] cycle_counter;
+    integer    bit_index;
+    integer    cycle_in_bit;
+
+    // DUT instantiation
+    TopModule #(
+        .CLKS_PER_BIT(CLKS_PER_BIT)
+    ) dut (
+        .clk(clk),
+        .reset(reset),
+        .tx_start(tx_start),
+        .tx_data(tx_data),
+        .tx(tx),
+        .tx_busy(tx_busy),
+        .tx_done(tx_done)
+    );
+
+    // Clock generation
+    initial begin
+        clk = 0;
+        forever #(CLK_PERIOD/2) clk = ~clk;
+    end
+
+    // Expected output model - runs on posedge clk
+    always @(posedge clk) begin
+        if (reset) begin
+            cycle_counter = 0;
+            transmitting = 0;
+            expected_tx = 1;
+            expected_tx_busy = 0;
+            expected_tx_done = 0;
+            tx_data_captured = 0;
+        end else begin
+            if (!transmitting) begin
+                // Idle state
+                expected_tx = 1;
+                expected_tx_busy = 0;
+                expected_tx_done = 0;
+
+                // Check for start of transmission
+                if (tx_start) begin
+                    transmitting = 1;
+                    cycle_counter = 1;  // Start counting from cycle 1
+                    tx_data_captured = tx_data;
+                end
+            end else begin
+                // Transmitting state
+                expected_tx_done = 0;
+
+                // Calculate which bit we're on (0-9)
+                bit_index = cycle_counter / CLKS_PER_BIT;
+                cycle_in_bit = cycle_counter % CLKS_PER_BIT;
+
+                // Set tx_busy for cycles 1 through 10*CLKS_PER_BIT
+                if (cycle_counter <= 10 * CLKS_PER_BIT) begin
+                    expected_tx_busy = 1;
+                end else begin
+                    expected_tx_busy = 0;
+                end
+
+                // Output the appropriate bit
+                if (bit_index == 0) begin
+                    // Start bit
+                    expected_tx = 0;
+                end else if (bit_index >= 1 && bit_index <= 8) begin
+                    // Data bits (LSB first)
+                    expected_tx = tx_data_captured[bit_index - 1];
+                end else if (bit_index == 9) begin
+                    // Stop bit
+                    expected_tx = 1;
+                end else begin
+                    // Should not reach here during transmission
+                    expected_tx = 1;
+                end
+
+                // Check if we're at the end of transmission
+                if (cycle_counter == 10 * CLKS_PER_BIT) begin
+                    // Next cycle will be tx_done cycle
+                    cycle_counter = cycle_counter + 1;
+                end else if (cycle_counter == 10 * CLKS_PER_BIT + 1) begin
+                    // This is the tx_done cycle
+                    expected_tx_done = 1;
+                    expected_tx_busy = 0;
+                    expected_tx = 1;
+                    transmitting = 0;
+                    cycle_counter = 0;
+                    // Check if new transmission starts on this cycle
+                    if (tx_start) begin
+                        transmitting = 1;
+                        cycle_counter = 1;
+                        tx_data_captured = tx_data;
+                        expected_tx_done = 0;
+                        expected_tx_busy = 1;
+                    end
+                end else begin
+                    cycle_counter = cycle_counter + 1;
+                end
+            end
+        end
+    end
+
+    // Main test stimulus
+    initial begin
+        // Initialize
+        reset = 1;
+        tx_start = 0;
+        tx_data = 8'h00;
+        mismatch_count = 0;
+        first_mismatch_recorded = 0;
+        transmitting = 0;
+        cycle_counter = 0;
+
+        // Reset for a few cycles
+        repeat(3) @(posedge clk);
+        reset = 0;
+        @(posedge clk);
+
+        // Test Case 1: Single byte transmission (0xA5 = 10100101)
+        $display("\n=== Test Case 1: Single Byte Transmission (0xA5) ===");
+        tx_data = 8'hA5;
+        tx_start = 1;
+        @(posedge clk);
+        tx_start = 0;
+        // Wait for transmission to complete
+        repeat(10 * CLKS_PER_BIT + 2) @(posedge clk);
+
+        // Test Case 2: Idle check
+        $display("\n=== Test Case 2: Idle Behavior ===");
+        repeat(5) @(posedge clk);
+
+        // Test Case 3: Back-to-back transmission
+        $display("\n=== Test Case 3: Back-to-Back Transmissions ===");
+        tx_data = 8'h55;
+        tx_start = 1;
+        @(posedge clk);
+        tx_start = 0;
+        repeat(10 * CLKS_PER_BIT + 2) @(posedge clk);
+
+        // Start second transmission immediately
+        tx_data = 8'h3C;
+        tx_start = 1;
+        @(posedge clk);
+        tx_start = 0;
+        repeat(10 * CLKS_PER_BIT + 2) @(posedge clk);
+
+        // Test Case 4: Reset during transmission
+        $display("\n=== Test Case 4: Reset During Transmission ===");
+        tx_data = 8'hFF;
+        tx_start = 1;
+        @(posedge clk);
+        tx_start = 0;
+        // Wait halfway through transmission
+        repeat(5 * CLKS_PER_BIT) @(posedge clk);
+        reset = 1;
+        @(posedge clk);
+        reset = 0;
+        @(posedge clk);
+        repeat(5) @(posedge clk);
+
+        // Test Case 5: tx_start held high during transmission
+        $display("\n=== Test Case 5: tx_start Held High ===");
+        tx_data = 8'h00;
+        tx_start = 1;
+        @(posedge clk);
+        // Keep tx_start high
+        repeat(10 * CLKS_PER_BIT + 3) @(posedge clk);
+        tx_start = 0;
+        repeat(5) @(posedge clk);
+
+        // End simulation
+        #(CLK_PERIOD);
+        final_check();
+        $finish;
+    end
+
+    // Output checking on negedge
+    always @(negedge clk) begin
+        check_output();
+    end
+
+    // Task to check outputs
+    task check_output();
+        reg mismatch_found;
+        mismatch_found = 0;
+
+        if (tx !== expected_tx) begin
+            mismatch_found = 1;
+        end
+        if (tx_busy !== expected_tx_busy) begin
+            mismatch_found = 1;
+        end
+        if (tx_done !== expected_tx_done) begin
+            mismatch_found = 1;
+        end
+
+        if (mismatch_found) begin
+            mismatch_count = mismatch_count + 1;
+            if (!first_mismatch_recorded) begin
+                first_mismatch_time = $time;
+                first_mismatch_recorded = 1;
+                $display("\n*** FIRST MISMATCH AT TIME %0t ***", $time);
+            end
+            $display("Time %0t: Mismatch detected!", $time);
+            $display("  Inputs: reset=%b, tx_start=%b, tx_data=0x%02h (0b%08b)", 
+                    reset, tx_start, tx_data, tx_data);
+            $display("  Expected: tx=%b, tx_busy=%b, tx_done=%b", 
+                    expected_tx, expected_tx_busy, expected_tx_done);
+            $display("  Actual:   tx=%b, tx_busy=%b, tx_done=%b", 
+                    tx, tx_busy, tx_done);
+        end else begin
+            $display("Time %0t: Match! tx=%b, tx_busy=%b, tx_done=%b", 
+                    $time, tx, tx_busy, tx_done);
+        end
+    endtask
+
+    // Task for final results
+    task final_check();
+        if (mismatch_count == 0) begin
+            $display("\n========================================");
+            $display("SIMULATION PASSED");
+            $display("========================================");
+        end else begin
+            $display("\n========================================");
+            $display("SIMULATION FAILED - %0d MISMATCHES DETECTED, FIRST AT TIME %0t",
+                    mismatch_count, first_mismatch_time);
+            $display("========================================");
+        end
+    endtask
+
+endmodule
+[2026-12-04 15:25:06,206 - mage.agent - INFO] Revised tb:
+[2026-12-04 15:25:06,206 - mage.agent - INFO] `timescale 1ns/1ps
+
+module TopModule_tb();
+    // Parameters
+    parameter CLKS_PER_BIT = 4;
+    parameter CLK_PERIOD = 10;
+
+    // Signal declarations
+    reg        clk;
+    reg        reset;
+    reg        tx_start;
+    reg  [7:0] tx_data;
+    wire       tx;
+    wire       tx_busy;
+    wire       tx_done;
+
+    // Expected signals
+    reg        expected_tx;
+    reg        expected_tx_busy;
+    reg        expected_tx_done;
+
+    // Test tracking
+    integer    mismatch_count;
+    integer    first_mismatch_time;
+    reg        first_mismatch_recorded;
+
+    // Model state variables
+    reg        transmitting;
+    reg  [7:0] tx_data_captured;
+    reg  [31:0] cycle_counter;
+    integer    bit_index;
+
+    // DUT instantiation
+    TopModule #(
+        .CLKS_PER_BIT(CLKS_PER_BIT)
+    ) dut (
+        .clk(clk),
+        .reset(reset),
+        .tx_start(tx_start),
+        .tx_data(tx_data),
+        .tx(tx),
+        .tx_busy(tx_busy),
+        .tx_done(tx_done)
+    );
+
+    // Clock generation
+    initial begin
+        clk = 0;
+        forever #(CLK_PERIOD/2) clk = ~clk;
+    end
+
+    // Expected output model - runs on posedge clk
+    always @(posedge clk) begin
+        if (reset) begin
+            cycle_counter = 0;
+            transmitting = 0;
+            expected_tx = 1;
+            expected_tx_busy = 0;
+            expected_tx_done = 0;
+            tx_data_captured = 0;
+        end else begin
+            if (!transmitting) begin
+                // Idle state
+                expected_tx = 1;
+                expected_tx_busy = 0;
+                expected_tx_done = 0;
+
+                // Check for start of transmission
+                if (tx_start) begin
+                    transmitting = 1;
+                    cycle_counter = 1;  // Start counting from cycle 1
+                    tx_data_captured = tx_data;
+                end
+            end else begin
+                // Transmitting state
+                expected_tx_done = 0;
+
+                // Calculate which bit we're on (0-9) based on cycle counter
+                bit_index = (cycle_counter - 1) / CLKS_PER_BIT;
+
+                // Set tx_busy for cycles 1 through 10*CLKS_PER_BIT
+                if (cycle_counter <= 10 * CLKS_PER_BIT) begin
+                    expected_tx_busy = 1;
+                end else begin
+                    expected_tx_busy = 0;
+                end
+
+                // Output the appropriate bit based on bit_index
+                if (bit_index == 0) begin
+                    // Start bit
+                    expected_tx = 0;
+                end else if (bit_index >= 1 && bit_index <= 8) begin
+                    // Data bits (LSB first)
+                    expected_tx = tx_data_captured[bit_index - 1];
+                end else if (bit_index == 9) begin
+                    // Stop bit
+                    expected_tx = 1;
+                end else begin
+                    expected_tx = 1;
+                end
+
+                // Check if transmission completes
+                if (cycle_counter == 10 * CLKS_PER_BIT + 1) begin
+                    // This is the tx_done cycle
+                    expected_tx_done = 1;
+                    expected_tx_busy = 0;
+                    expected_tx = 1;
+                    transmitting = 0;
+                    cycle_counter = 0;
+                    // Check if back-to-back transmission starts
+                    if (tx_start) begin
+                        transmitting = 1;
+                        cycle_counter = 1;
+                        tx_data_captured = tx_data;
+                        expected_tx_done = 0;
+                        expected_tx_busy = 1;
+                    end
+                end else begin
+                    cycle_counter = cycle_counter + 1;
+                end
+            end
+        end
+    end
+
+    // Main test stimulus
+    initial begin
+        // Initialize
+        reset = 1;
+        tx_start = 0;
+        tx_data = 8'h00;
+        mismatch_count = 0;
+        first_mismatch_recorded = 0;
+        transmitting = 0;
+        cycle_counter = 0;
+
+        // Reset for a few cycles
+        repeat(3) @(posedge clk);
+        reset = 0;
+        @(posedge clk);
+
+        // Test Case 1: Single byte transmission (0xA5 = 10100101)
+        $display("\n=== Test Case 1: Single Byte Transmission (0xA5) ===");
+        tx_data = 8'hA5;
+        tx_start = 1;
+        @(posedge clk);
+        tx_start = 0;
+        // Wait for transmission to complete
+        repeat(10 * CLKS_PER_BIT + 2) @(posedge clk);
+
+        // Test Case 2: Idle check
+        $display("\n=== Test Case 2: Idle Behavior ===");
+        repeat(5) @(posedge clk);
+
+        // Test Case 3: Back-to-back transmission
+        $display("\n=== Test Case 3: Back-to-Back Transmissions ===");
+        tx_data = 8'h55;
+        tx_start = 1;
+        @(posedge clk);
+        tx_start = 0;
+        repeat(10 * CLKS_PER_BIT + 2) @(posedge clk);
+
+        // Start second transmission immediately on tx_done cycle
+        tx_data = 8'h3C;
+        tx_start = 1;
+        @(posedge clk);
+        tx_start = 0;
+        repeat(10 * CLKS_PER_BIT + 2) @(posedge clk);
+
+        // Test Case 4: Reset during transmission
+        $display("\n=== Test Case 4: Reset During Transmission ===");
+        tx_data = 8'hFF;
+        tx_start = 1;
+        @(posedge clk);
+        tx_start = 0;
+        // Wait halfway through transmission
+        repeat(5 * CLKS_PER_BIT) @(posedge clk);
+        reset = 1;
+        @(posedge clk);
+        reset = 0;
+        @(posedge clk);
+        repeat(5) @(posedge clk);
+
+        // Test Case 5: tx_start held high during transmission
+        $display("\n=== Test Case 5: tx_start Held High ===");
+        tx_data = 8'h00;
+        tx_start = 1;
+        @(posedge clk);
+        // Keep tx_start high - should only start one transmission
+        repeat(10 * CLKS_PER_BIT + 3) @(posedge clk);
+        tx_start = 0;
+        repeat(5) @(posedge clk);
+
+        // End simulation
+        #(CLK_PERIOD);
+        final_check();
+        $finish;
+    end
+
+    // Output checking on negedge (opposite edge from RTL updates)
+    always @(negedge clk) begin
+        check_output();
+    end
+
+    // Task to check outputs
+    task check_output();
+        reg mismatch_found;
+        mismatch_found = 0;
+
+        if (tx !== expected_tx) begin
+            mismatch_found = 1;
+        end
+        if (tx_busy !== expected_tx_busy) begin
+            mismatch_found = 1;
+        end
+        if (tx_done !== expected_tx_done) begin
+            mismatch_found = 1;
+        end
+
+        if (mismatch_found) begin
+            mismatch_count = mismatch_count + 1;
+            if (!first_mismatch_recorded) begin
+                first_mismatch_time = $time;
+                first_mismatch_recorded = 1;
+            end
+            $display("Time %0t: Mismatch detected!", $time);
+            $display("  Inputs: reset=%b, tx_start=%b, tx_data=0x%02h (0b%08b)", 
+                    reset, tx_start, tx_data, tx_data);
+            $display("  Expected: tx=%b, tx_busy=%b, tx_done=%b", 
+                    expected_tx, expected_tx_busy, expected_tx_done);
+            $display("  Actual:   tx=%b, tx_busy=%b, tx_done=%b", 
+                    tx, tx_busy, tx_done);
+        end
+    endtask
+
+    // Task for final results
+    task final_check();
+        if (mismatch_count == 0) begin
+            $display("SIMULATION PASSED");
+        end else begin
+            $display("SIMULATION FAILED - %0d MISMATCHES DETECTED, FIRST AT TIME %0t",
+                    mismatch_count, first_mismatch_time);
+        end
+    endtask
+
+endmodule

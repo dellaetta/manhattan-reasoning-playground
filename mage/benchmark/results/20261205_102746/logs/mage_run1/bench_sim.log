@@ -1,0 +1,51 @@
+PHASE 0 single_byte
+PHASE 1 start_held
+PHASE 2 start_while_busy
+PHASE 3 back_to_back
+PHASE 4 reset_mid_frame
+PHASE 5 reset_with_start
+PHASE 6 random
+BENCH C=2 phase=0 cycles=26110 bad=0 tx=0 busy=0 done=0 glitch=0 first_bad=-1
+BENCH C=2 phase=1 cycles=8710 bad=0 tx=0 busy=0 done=0 glitch=0 first_bad=-1
+BENCH C=2 phase=2 cycles=8717 bad=0 tx=0 busy=0 done=0 glitch=0 first_bad=-1
+BENCH C=2 phase=3 cycles=34795 bad=0 tx=0 busy=0 done=0 glitch=0 first_bad=-1
+BENCH C=2 phase=4 cycles=8729 bad=0 tx=0 busy=0 done=0 glitch=0 first_bad=-1
+BENCH C=2 phase=5 cycles=8712 bad=0 tx=0 busy=0 done=0 glitch=0 first_bad=-1
+BENCH C=2 phase=6 cycles=48705 bad=0 tx=0 busy=0 done=0 glitch=0 first_bad=-1
+BENCH C=3 phase=0 cycles=26110 bad=0 tx=0 busy=0 done=0 glitch=0 first_bad=-1
+BENCH C=3 phase=1 cycles=8710 bad=0 tx=0 busy=0 done=0 glitch=0 first_bad=-1
+BENCH C=3 phase=2 cycles=8717 bad=0 tx=0 busy=0 done=0 glitch=0 first_bad=-1
+BENCH C=3 phase=3 cycles=34795 bad=0 tx=0 busy=0 done=0 glitch=0 first_bad=-1
+BENCH C=3 phase=4 cycles=8729 bad=0 tx=0 busy=0 done=0 glitch=0 first_bad=-1
+BENCH C=3 phase=5 cycles=8712 bad=0 tx=0 busy=0 done=0 glitch=0 first_bad=-1
+BENCH C=3 phase=6 cycles=48705 bad=0 tx=0 busy=0 done=0 glitch=0 first_bad=-1
+BENCH C=4 phase=0 cycles=26110 bad=0 tx=0 busy=0 done=0 glitch=0 first_bad=-1
+BENCH C=4 phase=1 cycles=8710 bad=0 tx=0 busy=0 done=0 glitch=0 first_bad=-1
+BENCH C=4 phase=2 cycles=8717 bad=0 tx=0 busy=0 done=0 glitch=0 first_bad=-1
+BENCH C=4 phase=3 cycles=34795 bad=0 tx=0 busy=0 done=0 glitch=0 first_bad=-1
+BENCH C=4 phase=4 cycles=8729 bad=0 tx=0 busy=0 done=0 glitch=0 first_bad=-1
+BENCH C=4 phase=5 cycles=8712 bad=0 tx=0 busy=0 done=0 glitch=0 first_bad=-1
+BENCH C=4 phase=6 cycles=48705 bad=0 tx=0 busy=0 done=0 glitch=0 first_bad=-1
+BENCH C=5 phase=0 cycles=26110 bad=0 tx=0 busy=0 done=0 glitch=0 first_bad=-1
+BENCH C=5 phase=1 cycles=8710 bad=0 tx=0 busy=0 done=0 glitch=0 first_bad=-1
+BENCH C=5 phase=2 cycles=8717 bad=0 tx=0 busy=0 done=0 glitch=0 first_bad=-1
+BENCH C=5 phase=3 cycles=34795 bad=0 tx=0 busy=0 done=0 glitch=0 first_bad=-1
+BENCH C=5 phase=4 cycles=8729 bad=0 tx=0 busy=0 done=0 glitch=0 first_bad=-1
+BENCH C=5 phase=5 cycles=8712 bad=0 tx=0 busy=0 done=0 glitch=0 first_bad=-1
+BENCH C=5 phase=6 cycles=48705 bad=0 tx=0 busy=0 done=0 glitch=0 first_bad=-1
+BENCH C=7 phase=0 cycles=26110 bad=0 tx=0 busy=0 done=0 glitch=0 first_bad=-1
+BENCH C=7 phase=1 cycles=8710 bad=0 tx=0 busy=0 done=0 glitch=0 first_bad=-1
+BENCH C=7 phase=2 cycles=8717 bad=0 tx=0 busy=0 done=0 glitch=0 first_bad=-1
+BENCH C=7 phase=3 cycles=34795 bad=0 tx=0 busy=0 done=0 glitch=0 first_bad=-1
+BENCH C=7 phase=4 cycles=8729 bad=0 tx=0 busy=0 done=0 glitch=0 first_bad=-1
+BENCH C=7 phase=5 cycles=8712 bad=0 tx=0 busy=0 done=0 glitch=0 first_bad=-1
+BENCH C=7 phase=6 cycles=48705 bad=0 tx=0 busy=0 done=0 glitch=0 first_bad=-1
+BENCH C=868 phase=0 cycles=26110 bad=0 tx=0 busy=0 done=0 glitch=0 first_bad=-1
+BENCH C=868 phase=1 cycles=8710 bad=0 tx=0 busy=0 done=0 glitch=0 first_bad=-1
+BENCH C=868 phase=2 cycles=8717 bad=0 tx=0 busy=0 done=0 glitch=0 first_bad=-1
+BENCH C=868 phase=3 cycles=34795 bad=0 tx=0 busy=0 done=0 glitch=0 first_bad=-1
+BENCH C=868 phase=4 cycles=8729 bad=0 tx=0 busy=0 done=0 glitch=0 first_bad=-1
+BENCH C=868 phase=5 cycles=8712 bad=0 tx=0 busy=0 done=0 glitch=0 first_bad=-1
+BENCH C=868 phase=6 cycles=48705 bad=0 tx=0 busy=0 done=0 glitch=0 first_bad=-1
+BENCH_DONE
+mage/benchmark/bench_tb.sv:178: $finish called at 1444782000 (1ps)

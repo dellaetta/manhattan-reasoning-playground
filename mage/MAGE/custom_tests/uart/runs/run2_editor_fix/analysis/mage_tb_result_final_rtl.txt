@@ -1,0 +1,24 @@
+
+=== Test Case 1: Single Byte Transmission (0xA5) ===
+
+=== Test Case 2: Idle Behavior ===
+
+=== Test Case 3: Back-to-Back Transmissions ===
+Time 950000: Mismatch detected!
+  Inputs: reset=0, tx_start=1, tx_data=0x3c (0b00111100)
+  Expected: tx=1, tx_busy=0, tx_done=0
+  Actual:   tx=0, tx_busy=1, tx_done=0
+
+=== Test Case 4: Reset During Transmission ===
+
+=== Test Case 5: tx_start Held High ===
+Time 1670000: Mismatch detected!
+  Inputs: reset=0, tx_start=1, tx_data=0x00 (0b00000000)
+  Expected: tx=1, tx_busy=0, tx_done=0
+  Actual:   tx=0, tx_busy=1, tx_done=0
+Time 2080000: Mismatch detected!
+  Inputs: reset=0, tx_start=1, tx_data=0x00 (0b00000000)
+  Expected: tx=1, tx_busy=1, tx_done=0
+  Actual:   tx=0, tx_busy=1, tx_done=0
+SIMULATION FAILED - 3 MISMATCHES DETECTED, FIRST AT TIME 950000
+output_uart_mage_0/custom_uart_tx/tb.sv:196: $finish called at 2155000 (1ps)

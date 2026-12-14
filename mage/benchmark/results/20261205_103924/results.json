@@ -1,0 +1,1915 @@
+[
+  {
+    "name": "chatbot",
+    "label": "Simple chatbot",
+    "rtl": "mage/chatbot/uart.sv",
+    "record": null,
+    "lint": {
+      "warnings": 2,
+      "errors": 0,
+      "types": {
+        "W-DECLFILENAME": 1,
+        "W-WIDTHTRUNC": 1
+      }
+    },
+    "registered": true,
+    "drivers": {
+      "tx": [
+        "flip-flop"
+      ],
+      "tx_busy": [
+        "flip-flop"
+      ],
+      "tx_done": [
+        "flip-flop"
+      ]
+    },
+    "bench": {
+      "compiled": true,
+      "finished": true,
+      "rows": [
+        {
+          "C": 2,
+          "phase": 0,
+          "cycles": 26110,
+          "bad": 9,
+          "tx": 9,
+          "busy": 0,
+          "done": 0,
+          "glitch": 0,
+          "first_bad": 100,
+          "phase_name": "single_byte"
+        },
+        {
+          "C": 2,
+          "phase": 1,
+          "cycles": 8710,
+          "bad": 3,
+          "tx": 3,
+          "busy": 0,
+          "done": 0,
+          "glitch": 0,
+          "first_bad": 261220,
+          "phase_name": "start_held"
+        },
+        {
+          "C": 2,
+          "phase": 2,
+          "cycles": 8717,
+          "bad": 3,
+          "tx": 3,
+          "busy": 0,
+          "done": 0,
+          "glitch": 0,
+          "first_bad": 348280,
+          "phase_name": "start_while_busy"
+        },
+        {
+          "C": 2,
+          "phase": 3,
+          "cycles": 34795,
+          "bad": 11187,
+          "tx": 11187,
+          "busy": 0,
+          "done": 0,
+          "glitch": 0,
+          "first_bad": 435450,
+          "phase_name": "back_to_back"
+        },
+        {
+          "C": 2,
+          "phase": 4,
+          "cycles": 8729,
+          "bad": 8,
+          "tx": 8,
+          "busy": 0,
+          "done": 0,
+          "glitch": 0,
+          "first_bad": 783400,
+          "phase_name": "reset_mid_frame"
+        },
+        {
+          "C": 2,
+          "phase": 5,
+          "cycles": 8712,
+          "bad": 7,
+          "tx": 7,
+          "busy": 0,
+          "done": 0,
+          "glitch": 0,
+          "first_bad": 870750,
+          "phase_name": "reset_with_start"
+        },
+        {
+          "C": 2,
+          "phase": 6,
+          "cycles": 48705,
+          "bad": 6449,
+          "tx": 6449,
+          "busy": 0,
+          "done": 0,
+          "glitch": 0,
+          "first_bad": 957960,
+          "phase_name": "random"
+        },
+        {
+          "C": 3,
+          "phase": 0,
+          "cycles": 26110,
+          "bad": 9,
+          "tx": 9,
+          "busy": 0,
+          "done": 0,
+          "glitch": 0,
+          "first_bad": 110,
+          "phase_name": "single_byte"
+        },
+        {
+          "C": 3,
+          "phase": 1,
+          "cycles": 8710,
+          "bad": 3,
+          "tx": 3,
+          "busy": 0,
+          "done": 0,
+          "glitch": 0,
+          "first_bad": 261250,
+          "phase_name": "start_held"
+        },
+        {
+          "C": 3,
+          "phase": 2,
+          "cycles": 8717,
+          "bad": 3,
+          "tx": 3,
+          "busy": 0,
+          "done": 0,
+          "glitch": 0,
+          "first_bad": 348290,
+          "phase_name": "start_while_busy"
+        },
+        {
+          "C": 3,
+          "phase": 3,
+          "cycles": 34795,
+          "bad": 7578,
+          "tx": 7578,
+          "busy": 0,
+          "done": 0,
+          "glitch": 0,
+          "first_bad": 435460,
+          "phase_name": "back_to_back"
+        },
+        {
+          "C": 3,
+          "phase": 4,
+          "cycles": 8729,
+          "bad": 7,
+          "tx": 7,
+          "busy": 0,
+          "done": 0,
+          "glitch": 0,
+          "first_bad": 783410,
+          "phase_name": "reset_mid_frame"
+        },
+        {
+          "C": 3,
+          "phase": 5,
+          "cycles": 8712,
+          "bad": 7,
+          "tx": 7,
+          "busy": 0,
+          "done": 0,
+          "glitch": 0,
+          "first_bad": 870760,
+          "phase_name": "reset_with_start"
+        },
+        {
+          "C": 3,
+          "phase": 6,
+          "cycles": 48705,
+          "bad": 4778,
+          "tx": 4778,
+          "busy": 0,
+          "done": 0,
+          "glitch": 0,
+          "first_bad": 957980,
+          "phase_name": "random"
+        },
+        {
+          "C": 4,
+          "phase": 0,
+          "cycles": 26110,
+          "bad": 9,
+          "tx": 9,
+          "busy": 0,
+          "done": 0,
+          "glitch": 0,
+          "first_bad": 120,
+          "phase_name": "single_byte"
+        },
+        {
+          "C": 4,
+          "phase": 1,
+          "cycles": 8710,
+          "bad": 3,
+          "tx": 3,
+          "busy": 0,
+          "done": 0,
+          "glitch": 0,
+          "first_bad": 261280,
+          "phase_name": "start_held"
+        },
+        {
+          "C": 4,
+          "phase": 2,
+          "cycles": 8717,
+          "bad": 3,
+          "tx": 3,
+          "busy": 0,
+          "done": 0,
+          "glitch": 0,
+          "first_bad": 348300,
+          "phase_name": "start_while_busy"
+        },
+        {
+          "C": 4,
+          "phase": 3,
+          "cycles": 34795,
+          "bad": 5733,
+          "tx": 5733,
+          "busy": 0,
+          "done": 0,
+          "glitch": 0,
+          "first_bad": 435470,
+          "phase_name": "back_to_back"
+        },
+        {
+          "C": 4,
+          "phase": 4,
+          "cycles": 8729,
+          "bad": 7,
+          "tx": 7,
+          "busy": 0,
+          "done": 0,
+          "glitch": 0,
+          "first_bad": 783420,
+          "phase_name": "reset_mid_frame"
+        },
+        {
+          "C": 4,
+          "phase": 5,
+          "cycles": 8712,
+          "bad": 7,
+          "tx": 7,
+          "busy": 0,
+          "done": 0,
+          "glitch": 0,
+          "first_bad": 870770,
+          "phase_name": "reset_with_start"
+        },
+        {
+          "C": 4,
+          "phase": 6,
+          "cycles": 48705,
+          "bad": 3803,
+          "tx": 3803,
+          "busy": 0,
+          "done": 0,
+          "glitch": 0,
+          "first_bad": 958000,
+          "phase_name": "random"
+        },
+        {
+          "C": 5,
+          "phase": 0,
+          "cycles": 26110,
+          "bad": 9,
+          "tx": 9,
+          "busy": 0,
+          "done": 0,
+          "glitch": 0,
+          "first_bad": 130,
+          "phase_name": "single_byte"
+        },
+        {
+          "C": 5,
+          "phase": 1,
+          "cycles": 8710,
+          "bad": 3,
+          "tx": 3,
+          "busy": 0,
+          "done": 0,
+          "glitch": 0,
+          "first_bad": 261310,
+          "phase_name": "start_held"
+        },
+        {
+          "C": 5,
+          "phase": 2,
+          "cycles": 8717,
+          "bad": 3,
+          "tx": 3,
+          "busy": 0,
+          "done": 0,
+          "glitch": 0,
+          "first_bad": 348310,
+          "phase_name": "start_while_busy"
+        },
+        {
+          "C": 5,
+          "phase": 3,
+          "cycles": 34795,
+          "bad": 4608,
+          "tx": 4608,
+          "busy": 0,
+          "done": 0,
+          "glitch": 0,
+          "first_bad": 435480,
+          "phase_name": "back_to_back"
+        },
+        {
+          "C": 5,
+          "phase": 4,
+          "cycles": 8729,
+          "bad": 7,
+          "tx": 7,
+          "busy": 0,
+          "done": 0,
+          "glitch": 0,
+          "first_bad": 783430,
+          "phase_name": "reset_mid_frame"
+        },
+        {
+          "C": 5,
+          "phase": 5,
+          "cycles": 8712,
+          "bad": 7,
+          "tx": 7,
+          "busy": 0,
+          "done": 0,
+          "glitch": 0,
+          "first_bad": 870780,
+          "phase_name": "reset_with_start"
+        },
+        {
+          "C": 5,
+          "phase": 6,
+          "cycles": 48705,
+          "bad": 3201,
+          "tx": 3201,
+          "busy": 0,
+          "done": 0,
+          "glitch": 0,
+          "first_bad": 958020,
+          "phase_name": "random"
+        },
+        {
+          "C": 7,
+          "phase": 0,
+          "cycles": 26110,
+          "bad": 9,
+          "tx": 9,
+          "busy": 0,
+          "done": 0,
+          "glitch": 0,
+          "first_bad": 150,
+          "phase_name": "single_byte"
+        },
+        {
+          "C": 7,
+          "phase": 1,
+          "cycles": 8710,
+          "bad": 3,
+          "tx": 3,
+          "busy": 0,
+          "done": 0,
+          "glitch": 0,
+          "first_bad": 261370,
+          "phase_name": "start_held"
+        },
+        {
+          "C": 7,
+          "phase": 2,
+          "cycles": 8717,
+          "bad": 3,
+          "tx": 3,
+          "busy": 0,
+          "done": 0,
+          "glitch": 0,
+          "first_bad": 348330,
+          "phase_name": "start_while_busy"
+        },
+        {
+          "C": 7,
+          "phase": 3,
+          "cycles": 34795,
+          "bad": 3312,
+          "tx": 3312,
+          "busy": 0,
+          "done": 0,
+          "glitch": 0,
+          "first_bad": 435500,
+          "phase_name": "back_to_back"
+        },
+        {
+          "C": 7,
+          "phase": 4,
+          "cycles": 8729,
+          "bad": 6,
+          "tx": 6,
+          "busy": 0,
+          "done": 0,
+          "glitch": 0,
+          "first_bad": 783450,
+          "phase_name": "reset_mid_frame"
+        },
+        {
+          "C": 7,
+          "phase": 5,
+          "cycles": 8712,
+          "bad": 7,
+          "tx": 7,
+          "busy": 0,
+          "done": 0,
+          "glitch": 0,
+          "first_bad": 870800,
+          "phase_name": "reset_with_start"
+        },
+        {
+          "C": 7,
+          "phase": 6,
+          "cycles": 48705,
+          "bad": 2349,
+          "tx": 2349,
+          "busy": 0,
+          "done": 0,
+          "glitch": 0,
+          "first_bad": 958060,
+          "phase_name": "random"
+        },
+        {
+          "C": 868,
+          "phase": 0,
+          "cycles": 26110,
+          "bad": 9,
+          "tx": 9,
+          "busy": 0,
+          "done": 0,
+          "glitch": 0,
+          "first_bad": 8760,
+          "phase_name": "single_byte"
+        },
+        {
+          "C": 868,
+          "phase": 1,
+          "cycles": 8710,
+          "bad": 3,
+          "tx": 3,
+          "busy": 0,
+          "done": 0,
+          "glitch": 0,
+          "first_bad": 287200,
+          "phase_name": "start_held"
+        },
+        {
+          "C": 868,
+          "phase": 2,
+          "cycles": 8717,
+          "bad": 3,
+          "tx": 3,
+          "busy": 0,
+          "done": 0,
+          "glitch": 0,
+          "first_bad": 356940,
+          "phase_name": "start_while_busy"
+        },
+        {
+          "C": 868,
+          "phase": 3,
+          "cycles": 34795,
+          "bad": 36,
+          "tx": 36,
+          "busy": 0,
+          "done": 0,
+          "glitch": 0,
+          "first_bad": 444110,
+          "phase_name": "back_to_back"
+        },
+        {
+          "C": 868,
+          "phase": 4,
+          "cycles": 8729,
+          "bad": 5,
+          "tx": 5,
+          "busy": 0,
+          "done": 0,
+          "glitch": 0,
+          "first_bad": 800970,
+          "phase_name": "reset_mid_frame"
+        },
+        {
+          "C": 868,
+          "phase": 5,
+          "cycles": 8712,
+          "bad": 7,
+          "tx": 7,
+          "busy": 0,
+          "done": 0,
+          "glitch": 0,
+          "first_bad": 879410,
+          "phase_name": "reset_with_start"
+        },
+        {
+          "C": 868,
+          "phase": 6,
+          "cycles": 48705,
+          "bad": 23,
+          "tx": 23,
+          "busy": 0,
+          "done": 0,
+          "glitch": 0,
+          "first_bad": 1001680,
+          "phase_name": "random"
+        }
+      ],
+      "phases": {
+        "0": "single_byte",
+        "1": "start_held",
+        "2": "start_while_busy",
+        "3": "back_to_back",
+        "4": "reset_mid_frame",
+        "5": "reset_with_start",
+        "6": "random"
+      }
+    },
+    "summary": {
+      "cycles": 866868,
+      "bad_cycles": 53229,
+      "glitches": 0,
+      "cycle_accuracy": 0.9385961876548679,
+      "passed": false,
+      "by_C": {
+        "2": {
+          "cycles": 144478,
+          "bad": 17666
+        },
+        "3": {
+          "cycles": 144478,
+          "bad": 12385
+        },
+        "4": {
+          "cycles": 144478,
+          "bad": 9565
+        },
+        "5": {
+          "cycles": 144478,
+          "bad": 7838
+        },
+        "7": {
+          "cycles": 144478,
+          "bad": 5689
+        },
+        "868": {
+          "cycles": 144478,
+          "bad": 86
+        }
+      },
+      "by_phase": {
+        "single_byte": {
+          "cycles": 156660,
+          "bad": 54
+        },
+        "start_held": {
+          "cycles": 52260,
+          "bad": 18
+        },
+        "start_while_busy": {
+          "cycles": 52302,
+          "bad": 18
+        },
+        "back_to_back": {
+          "cycles": 208770,
+          "bad": 32454
+        },
+        "reset_mid_frame": {
+          "cycles": 52374,
+          "bad": 40
+        },
+        "reset_with_start": {
+          "cycles": 52272,
+          "bad": 42
+        },
+        "random": {
+          "cycles": 292230,
+          "bad": 20603
+        }
+      },
+      "by_signal": {
+        "tx": 53229,
+        "busy": 0,
+        "done": 0,
+        "glitch": 0
+      },
+      "scenarios_passed": 0,
+      "scenarios_total": 7
+    },
+    "golden": {
+      "compiled": true,
+      "passed": false,
+      "errors": {
+        "2": 3281,
+        "3": 2464,
+        "4": 2010,
+        "5": 1664,
+        "7": 1219
+      }
+    }
+  },
+  {
+    "name": "mage_run1",
+    "label": "MAGE run 1 (unmodified)",
+    "rtl": "mage/MAGE/custom_tests/uart/runs/run1_unmodified/output_uart_mage_0/custom_uart_tx/rtl.sv",
+    "record": {
+      "task_id": "uart_tx",
+      "model": "claude-haiku-4-5",
+      "is_pass_self_tb": false,
+      "in_tokens": 173568,
+      "out_tokens": 43485,
+      "est_cost_usd": 0.391,
+      "run_time": "0:05:02.506339",
+      "settings": {
+        "temperature": 0.85,
+        "top_p": 0.95,
+        "max_token": 8192,
+        "rtl_max_candidates": 5,
+        "sim_max_retry": 4
+      }
+    },
+    "lint": {
+      "warnings": 3,
+      "errors": 0,
+      "types": {
+        "W-EOFNEWLINE": 1,
+        "W-DECLFILENAME": 1,
+        "W-WIDTHTRUNC": 1
+      }
+    },
+    "registered": false,
+    "drivers": {
+      "tx": [
+        "combinational always"
+      ],
+      "tx_busy": [
+        "combinational always"
+      ],
+      "tx_done": [
+        "combinational always"
+      ]
+    },
+    "bench": {
+      "compiled": true,
+      "finished": true,
+      "rows": [
+        {
+          "C": 2,
+          "phase": 0,
+          "cycles": 26110,
+          "bad": 0,
+          "tx": 0,
+          "busy": 0,
+          "done": 0,
+          "glitch": 0,
+          "first_bad": -1,
+          "phase_name": "single_byte"
+        },
+        {
+          "C": 2,
+          "phase": 1,
+          "cycles": 8710,
+          "bad": 0,
+          "tx": 0,
+          "busy": 0,
+          "done": 0,
+          "glitch": 0,
+          "first_bad": -1,
+          "phase_name": "start_held"
+        },
+        {
+          "C": 2,
+          "phase": 2,
+          "cycles": 8717,
+          "bad": 0,
+          "tx": 0,
+          "busy": 0,
+          "done": 0,
+          "glitch": 0,
+          "first_bad": -1,
+          "phase_name": "start_while_busy"
+        },
+        {
+          "C": 2,
+          "phase": 3,
+          "cycles": 34795,
+          "bad": 0,
+          "tx": 0,
+          "busy": 0,
+          "done": 0,
+          "glitch": 0,
+          "first_bad": -1,
+          "phase_name": "back_to_back"
+        },
+        {
+          "C": 2,
+          "phase": 4,
+          "cycles": 8729,
+          "bad": 0,
+          "tx": 0,
+          "busy": 0,
+          "done": 0,
+          "glitch": 0,
+          "first_bad": -1,
+          "phase_name": "reset_mid_frame"
+        },
+        {
+          "C": 2,
+          "phase": 5,
+          "cycles": 8712,
+          "bad": 0,
+          "tx": 0,
+          "busy": 0,
+          "done": 0,
+          "glitch": 0,
+          "first_bad": -1,
+          "phase_name": "reset_with_start"
+        },
+        {
+          "C": 2,
+          "phase": 6,
+          "cycles": 48705,
+          "bad": 0,
+          "tx": 0,
+          "busy": 0,
+          "done": 0,
+          "glitch": 0,
+          "first_bad": -1,
+          "phase_name": "random"
+        },
+        {
+          "C": 3,
+          "phase": 0,
+          "cycles": 26110,
+          "bad": 0,
+          "tx": 0,
+          "busy": 0,
+          "done": 0,
+          "glitch": 0,
+          "first_bad": -1,
+          "phase_name": "single_byte"
+        },
+        {
+          "C": 3,
+          "phase": 1,
+          "cycles": 8710,
+          "bad": 0,
+          "tx": 0,
+          "busy": 0,
+          "done": 0,
+          "glitch": 0,
+          "first_bad": -1,
+          "phase_name": "start_held"
+        },
+        {
+          "C": 3,
+          "phase": 2,
+          "cycles": 8717,
+          "bad": 0,
+          "tx": 0,
+          "busy": 0,
+          "done": 0,
+          "glitch": 0,
+          "first_bad": -1,
+          "phase_name": "start_while_busy"
+        },
+        {
+          "C": 3,
+          "phase": 3,
+          "cycles": 34795,
+          "bad": 0,
+          "tx": 0,
+          "busy": 0,
+          "done": 0,
+          "glitch": 0,
+          "first_bad": -1,
+          "phase_name": "back_to_back"
+        },
+        {
+          "C": 3,
+          "phase": 4,
+          "cycles": 8729,
+          "bad": 0,
+          "tx": 0,
+          "busy": 0,
+          "done": 0,
+          "glitch": 0,
+          "first_bad": -1,
+          "phase_name": "reset_mid_frame"
+        },
+        {
+          "C": 3,
+          "phase": 5,
+          "cycles": 8712,
+          "bad": 0,
+          "tx": 0,
+          "busy": 0,
+          "done": 0,
+          "glitch": 0,
+          "first_bad": -1,
+          "phase_name": "reset_with_start"
+        },
+        {
+          "C": 3,
+          "phase": 6,
+          "cycles": 48705,
+          "bad": 0,
+          "tx": 0,
+          "busy": 0,
+          "done": 0,
+          "glitch": 0,
+          "first_bad": -1,
+          "phase_name": "random"
+        },
+        {
+          "C": 4,
+          "phase": 0,
+          "cycles": 26110,
+          "bad": 0,
+          "tx": 0,
+          "busy": 0,
+          "done": 0,
+          "glitch": 0,
+          "first_bad": -1,
+          "phase_name": "single_byte"
+        },
+        {
+          "C": 4,
+          "phase": 1,
+          "cycles": 8710,
+          "bad": 0,
+          "tx": 0,
+          "busy": 0,
+          "done": 0,
+          "glitch": 0,
+          "first_bad": -1,
+          "phase_name": "start_held"
+        },
+        {
+          "C": 4,
+          "phase": 2,
+          "cycles": 8717,
+          "bad": 0,
+          "tx": 0,
+          "busy": 0,
+          "done": 0,
+          "glitch": 0,
+          "first_bad": -1,
+          "phase_name": "start_while_busy"
+        },
+        {
+          "C": 4,
+          "phase": 3,
+          "cycles": 34795,
+          "bad": 0,
+          "tx": 0,
+          "busy": 0,
+          "done": 0,
+          "glitch": 0,
+          "first_bad": -1,
+          "phase_name": "back_to_back"
+        },
+        {
+          "C": 4,
+          "phase": 4,
+          "cycles": 8729,
+          "bad": 0,
+          "tx": 0,
+          "busy": 0,
+          "done": 0,
+          "glitch": 0,
+          "first_bad": -1,
+          "phase_name": "reset_mid_frame"
+        },
+        {
+          "C": 4,
+          "phase": 5,
+          "cycles": 8712,
+          "bad": 0,
+          "tx": 0,
+          "busy": 0,
+          "done": 0,
+          "glitch": 0,
+          "first_bad": -1,
+          "phase_name": "reset_with_start"
+        },
+        {
+          "C": 4,
+          "phase": 6,
+          "cycles": 48705,
+          "bad": 0,
+          "tx": 0,
+          "busy": 0,
+          "done": 0,
+          "glitch": 0,
+          "first_bad": -1,
+          "phase_name": "random"
+        },
+        {
+          "C": 5,
+          "phase": 0,
+          "cycles": 26110,
+          "bad": 0,
+          "tx": 0,
+          "busy": 0,
+          "done": 0,
+          "glitch": 0,
+          "first_bad": -1,
+          "phase_name": "single_byte"
+        },
+        {
+          "C": 5,
+          "phase": 1,
+          "cycles": 8710,
+          "bad": 0,
+          "tx": 0,
+          "busy": 0,
+          "done": 0,
+          "glitch": 0,
+          "first_bad": -1,
+          "phase_name": "start_held"
+        },
+        {
+          "C": 5,
+          "phase": 2,
+          "cycles": 8717,
+          "bad": 0,
+          "tx": 0,
+          "busy": 0,
+          "done": 0,
+          "glitch": 0,
+          "first_bad": -1,
+          "phase_name": "start_while_busy"
+        },
+        {
+          "C": 5,
+          "phase": 3,
+          "cycles": 34795,
+          "bad": 0,
+          "tx": 0,
+          "busy": 0,
+          "done": 0,
+          "glitch": 0,
+          "first_bad": -1,
+          "phase_name": "back_to_back"
+        },
+        {
+          "C": 5,
+          "phase": 4,
+          "cycles": 8729,
+          "bad": 0,
+          "tx": 0,
+          "busy": 0,
+          "done": 0,
+          "glitch": 0,
+          "first_bad": -1,
+          "phase_name": "reset_mid_frame"
+        },
+        {
+          "C": 5,
+          "phase": 5,
+          "cycles": 8712,
+          "bad": 0,
+          "tx": 0,
+          "busy": 0,
+          "done": 0,
+          "glitch": 0,
+          "first_bad": -1,
+          "phase_name": "reset_with_start"
+        },
+        {
+          "C": 5,
+          "phase": 6,
+          "cycles": 48705,
+          "bad": 0,
+          "tx": 0,
+          "busy": 0,
+          "done": 0,
+          "glitch": 0,
+          "first_bad": -1,
+          "phase_name": "random"
+        },
+        {
+          "C": 7,
+          "phase": 0,
+          "cycles": 26110,
+          "bad": 0,
+          "tx": 0,
+          "busy": 0,
+          "done": 0,
+          "glitch": 0,
+          "first_bad": -1,
+          "phase_name": "single_byte"
+        },
+        {
+          "C": 7,
+          "phase": 1,
+          "cycles": 8710,
+          "bad": 0,
+          "tx": 0,
+          "busy": 0,
+          "done": 0,
+          "glitch": 0,
+          "first_bad": -1,
+          "phase_name": "start_held"
+        },
+        {
+          "C": 7,
+          "phase": 2,
+          "cycles": 8717,
+          "bad": 0,
+          "tx": 0,
+          "busy": 0,
+          "done": 0,
+          "glitch": 0,
+          "first_bad": -1,
+          "phase_name": "start_while_busy"
+        },
+        {
+          "C": 7,
+          "phase": 3,
+          "cycles": 34795,
+          "bad": 0,
+          "tx": 0,
+          "busy": 0,
+          "done": 0,
+          "glitch": 0,
+          "first_bad": -1,
+          "phase_name": "back_to_back"
+        },
+        {
+          "C": 7,
+          "phase": 4,
+          "cycles": 8729,
+          "bad": 0,
+          "tx": 0,
+          "busy": 0,
+          "done": 0,
+          "glitch": 0,
+          "first_bad": -1,
+          "phase_name": "reset_mid_frame"
+        },
+        {
+          "C": 7,
+          "phase": 5,
+          "cycles": 8712,
+          "bad": 0,
+          "tx": 0,
+          "busy": 0,
+          "done": 0,
+          "glitch": 0,
+          "first_bad": -1,
+          "phase_name": "reset_with_start"
+        },
+        {
+          "C": 7,
+          "phase": 6,
+          "cycles": 48705,
+          "bad": 0,
+          "tx": 0,
+          "busy": 0,
+          "done": 0,
+          "glitch": 0,
+          "first_bad": -1,
+          "phase_name": "random"
+        },
+        {
+          "C": 868,
+          "phase": 0,
+          "cycles": 26110,
+          "bad": 0,
+          "tx": 0,
+          "busy": 0,
+          "done": 0,
+          "glitch": 0,
+          "first_bad": -1,
+          "phase_name": "single_byte"
+        },
+        {
+          "C": 868,
+          "phase": 1,
+          "cycles": 8710,
+          "bad": 0,
+          "tx": 0,
+          "busy": 0,
+          "done": 0,
+          "glitch": 0,
+          "first_bad": -1,
+          "phase_name": "start_held"
+        },
+        {
+          "C": 868,
+          "phase": 2,
+          "cycles": 8717,
+          "bad": 0,
+          "tx": 0,
+          "busy": 0,
+          "done": 0,
+          "glitch": 0,
+          "first_bad": -1,
+          "phase_name": "start_while_busy"
+        },
+        {
+          "C": 868,
+          "phase": 3,
+          "cycles": 34795,
+          "bad": 0,
+          "tx": 0,
+          "busy": 0,
+          "done": 0,
+          "glitch": 0,
+          "first_bad": -1,
+          "phase_name": "back_to_back"
+        },
+        {
+          "C": 868,
+          "phase": 4,
+          "cycles": 8729,
+          "bad": 0,
+          "tx": 0,
+          "busy": 0,
+          "done": 0,
+          "glitch": 0,
+          "first_bad": -1,
+          "phase_name": "reset_mid_frame"
+        },
+        {
+          "C": 868,
+          "phase": 5,
+          "cycles": 8712,
+          "bad": 0,
+          "tx": 0,
+          "busy": 0,
+          "done": 0,
+          "glitch": 0,
+          "first_bad": -1,
+          "phase_name": "reset_with_start"
+        },
+        {
+          "C": 868,
+          "phase": 6,
+          "cycles": 48705,
+          "bad": 0,
+          "tx": 0,
+          "busy": 0,
+          "done": 0,
+          "glitch": 0,
+          "first_bad": -1,
+          "phase_name": "random"
+        }
+      ],
+      "phases": {
+        "0": "single_byte",
+        "1": "start_held",
+        "2": "start_while_busy",
+        "3": "back_to_back",
+        "4": "reset_mid_frame",
+        "5": "reset_with_start",
+        "6": "random"
+      }
+    },
+    "summary": {
+      "cycles": 866868,
+      "bad_cycles": 0,
+      "glitches": 0,
+      "cycle_accuracy": 1.0,
+      "passed": true,
+      "by_C": {
+        "2": {
+          "cycles": 144478,
+          "bad": 0
+        },
+        "3": {
+          "cycles": 144478,
+          "bad": 0
+        },
+        "4": {
+          "cycles": 144478,
+          "bad": 0
+        },
+        "5": {
+          "cycles": 144478,
+          "bad": 0
+        },
+        "7": {
+          "cycles": 144478,
+          "bad": 0
+        },
+        "868": {
+          "cycles": 144478,
+          "bad": 0
+        }
+      },
+      "by_phase": {
+        "single_byte": {
+          "cycles": 156660,
+          "bad": 0
+        },
+        "start_held": {
+          "cycles": 52260,
+          "bad": 0
+        },
+        "start_while_busy": {
+          "cycles": 52302,
+          "bad": 0
+        },
+        "back_to_back": {
+          "cycles": 208770,
+          "bad": 0
+        },
+        "reset_mid_frame": {
+          "cycles": 52374,
+          "bad": 0
+        },
+        "reset_with_start": {
+          "cycles": 52272,
+          "bad": 0
+        },
+        "random": {
+          "cycles": 292230,
+          "bad": 0
+        }
+      },
+      "by_signal": {
+        "tx": 0,
+        "busy": 0,
+        "done": 0,
+        "glitch": 0
+      },
+      "scenarios_passed": 7,
+      "scenarios_total": 7
+    },
+    "golden": {
+      "compiled": true,
+      "passed": true,
+      "errors": {
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0,
+        "7": 0
+      }
+    }
+  },
+  {
+    "name": "mage_run2",
+    "label": "MAGE run 2 (editor fix)",
+    "rtl": "mage/MAGE/custom_tests/uart/runs/run2_editor_fix/output_uart_mage_0/custom_uart_tx/rtl.sv",
+    "record": {
+      "task_id": "uart_tx",
+      "model": "claude-haiku-4-5",
+      "is_pass_self_tb": false,
+      "in_tokens": 105344,
+      "out_tokens": 22218,
+      "est_cost_usd": 0.2164,
+      "run_time": "0:03:18.995375",
+      "settings": {
+        "temperature": 0.85,
+        "top_p": 0.95,
+        "max_token": 16384,
+        "rtl_max_candidates": 5,
+        "sim_max_retry": 4
+      }
+    },
+    "lint": {
+      "warnings": 3,
+      "errors": 0,
+      "types": {
+        "W-EOFNEWLINE": 1,
+        "W-DECLFILENAME": 1,
+        "W-WIDTHTRUNC": 1
+      }
+    },
+    "registered": true,
+    "drivers": {
+      "tx": [
+        "flip-flop"
+      ],
+      "tx_busy": [
+        "flip-flop"
+      ],
+      "tx_done": [
+        "flip-flop"
+      ]
+    },
+    "bench": {
+      "compiled": true,
+      "finished": true,
+      "rows": [
+        {
+          "C": 2,
+          "phase": 0,
+          "cycles": 26110,
+          "bad": 15,
+          "tx": 9,
+          "busy": 3,
+          "done": 6,
+          "glitch": 0,
+          "first_bad": 100,
+          "phase_name": "single_byte"
+        },
+        {
+          "C": 2,
+          "phase": 1,
+          "cycles": 8710,
+          "bad": 5,
+          "tx": 3,
+          "busy": 1,
+          "done": 2,
+          "glitch": 0,
+          "first_bad": 261220,
+          "phase_name": "start_held"
+        },
+        {
+          "C": 2,
+          "phase": 2,
+          "cycles": 8717,
+          "bad": 5,
+          "tx": 3,
+          "busy": 1,
+          "done": 2,
+          "glitch": 0,
+          "first_bad": 348280,
+          "phase_name": "start_while_busy"
+        },
+        {
+          "C": 2,
+          "phase": 3,
+          "cycles": 34795,
+          "bad": 12431,
+          "tx": 11187,
+          "busy": 1243,
+          "done": 1244,
+          "glitch": 0,
+          "first_bad": 435450,
+          "phase_name": "back_to_back"
+        },
+        {
+          "C": 2,
+          "phase": 4,
+          "cycles": 8729,
+          "bad": 10,
+          "tx": 8,
+          "busy": 1,
+          "done": 2,
+          "glitch": 0,
+          "first_bad": 783400,
+          "phase_name": "reset_mid_frame"
+        },
+        {
+          "C": 2,
+          "phase": 5,
+          "cycles": 8712,
+          "bad": 9,
+          "tx": 7,
+          "busy": 1,
+          "done": 2,
+          "glitch": 0,
+          "first_bad": 870750,
+          "phase_name": "reset_with_start"
+        },
+        {
+          "C": 2,
+          "phase": 6,
+          "cycles": 48705,
+          "bad": 9120,
+          "tx": 6449,
+          "busy": 1412,
+          "done": 2671,
+          "glitch": 0,
+          "first_bad": 957960,
+          "phase_name": "random"
+        },
+        {
+          "C": 3,
+          "phase": 0,
+          "cycles": 26110,
+          "bad": 15,
+          "tx": 9,
+          "busy": 3,
+          "done": 6,
+          "glitch": 0,
+          "first_bad": 110,
+          "phase_name": "single_byte"
+        },
+        {
+          "C": 3,
+          "phase": 1,
+          "cycles": 8710,
+          "bad": 5,
+          "tx": 3,
+          "busy": 1,
+          "done": 2,
+          "glitch": 0,
+          "first_bad": 261250,
+          "phase_name": "start_held"
+        },
+        {
+          "C": 3,
+          "phase": 2,
+          "cycles": 8717,
+          "bad": 5,
+          "tx": 3,
+          "busy": 1,
+          "done": 2,
+          "glitch": 0,
+          "first_bad": 348290,
+          "phase_name": "start_while_busy"
+        },
+        {
+          "C": 3,
+          "phase": 3,
+          "cycles": 34795,
+          "bad": 8421,
+          "tx": 7578,
+          "busy": 842,
+          "done": 843,
+          "glitch": 0,
+          "first_bad": 435460,
+          "phase_name": "back_to_back"
+        },
+        {
+          "C": 3,
+          "phase": 4,
+          "cycles": 8729,
+          "bad": 9,
+          "tx": 7,
+          "busy": 1,
+          "done": 2,
+          "glitch": 0,
+          "first_bad": 783410,
+          "phase_name": "reset_mid_frame"
+        },
+        {
+          "C": 3,
+          "phase": 5,
+          "cycles": 8712,
+          "bad": 9,
+          "tx": 7,
+          "busy": 1,
+          "done": 2,
+          "glitch": 0,
+          "first_bad": 870760,
+          "phase_name": "reset_with_start"
+        },
+        {
+          "C": 3,
+          "phase": 6,
+          "cycles": 48705,
+          "bad": 6742,
+          "tx": 4778,
+          "busy": 1052,
+          "done": 1964,
+          "glitch": 0,
+          "first_bad": 957980,
+          "phase_name": "random"
+        },
+        {
+          "C": 4,
+          "phase": 0,
+          "cycles": 26110,
+          "bad": 15,
+          "tx": 9,
+          "busy": 3,
+          "done": 6,
+          "glitch": 0,
+          "first_bad": 120,
+          "phase_name": "single_byte"
+        },
+        {
+          "C": 4,
+          "phase": 1,
+          "cycles": 8710,
+          "bad": 5,
+          "tx": 3,
+          "busy": 1,
+          "done": 2,
+          "glitch": 0,
+          "first_bad": 261280,
+          "phase_name": "start_held"
+        },
+        {
+          "C": 4,
+          "phase": 2,
+          "cycles": 8717,
+          "bad": 5,
+          "tx": 3,
+          "busy": 1,
+          "done": 2,
+          "glitch": 0,
+          "first_bad": 348300,
+          "phase_name": "start_while_busy"
+        },
+        {
+          "C": 4,
+          "phase": 3,
+          "cycles": 34795,
+          "bad": 6371,
+          "tx": 5733,
+          "busy": 637,
+          "done": 638,
+          "glitch": 0,
+          "first_bad": 435470,
+          "phase_name": "back_to_back"
+        },
+        {
+          "C": 4,
+          "phase": 4,
+          "cycles": 8729,
+          "bad": 9,
+          "tx": 7,
+          "busy": 1,
+          "done": 2,
+          "glitch": 0,
+          "first_bad": 783420,
+          "phase_name": "reset_mid_frame"
+        },
+        {
+          "C": 4,
+          "phase": 5,
+          "cycles": 8712,
+          "bad": 9,
+          "tx": 7,
+          "busy": 1,
+          "done": 2,
+          "glitch": 0,
+          "first_bad": 870770,
+          "phase_name": "reset_with_start"
+        },
+        {
+          "C": 4,
+          "phase": 6,
+          "cycles": 48705,
+          "bad": 5355,
+          "tx": 3803,
+          "busy": 825,
+          "done": 1552,
+          "glitch": 0,
+          "first_bad": 958000,
+          "phase_name": "random"
+        },
+        {
+          "C": 5,
+          "phase": 0,
+          "cycles": 26110,
+          "bad": 15,
+          "tx": 9,
+          "busy": 3,
+          "done": 6,
+          "glitch": 0,
+          "first_bad": 130,
+          "phase_name": "single_byte"
+        },
+        {
+          "C": 5,
+          "phase": 1,
+          "cycles": 8710,
+          "bad": 5,
+          "tx": 3,
+          "busy": 1,
+          "done": 2,
+          "glitch": 0,
+          "first_bad": 261310,
+          "phase_name": "start_held"
+        },
+        {
+          "C": 5,
+          "phase": 2,
+          "cycles": 8717,
+          "bad": 5,
+          "tx": 3,
+          "busy": 1,
+          "done": 2,
+          "glitch": 0,
+          "first_bad": 348310,
+          "phase_name": "start_while_busy"
+        },
+        {
+          "C": 5,
+          "phase": 3,
+          "cycles": 34795,
+          "bad": 5121,
+          "tx": 4608,
+          "busy": 512,
+          "done": 513,
+          "glitch": 0,
+          "first_bad": 435480,
+          "phase_name": "back_to_back"
+        },
+        {
+          "C": 5,
+          "phase": 4,
+          "cycles": 8729,
+          "bad": 9,
+          "tx": 7,
+          "busy": 1,
+          "done": 2,
+          "glitch": 0,
+          "first_bad": 783430,
+          "phase_name": "reset_mid_frame"
+        },
+        {
+          "C": 5,
+          "phase": 5,
+          "cycles": 8712,
+          "bad": 9,
+          "tx": 7,
+          "busy": 1,
+          "done": 2,
+          "glitch": 0,
+          "first_bad": 870780,
+          "phase_name": "reset_with_start"
+        },
+        {
+          "C": 5,
+          "phase": 6,
+          "cycles": 48705,
+          "bad": 4476,
+          "tx": 3201,
+          "busy": 687,
+          "done": 1275,
+          "glitch": 0,
+          "first_bad": 958020,
+          "phase_name": "random"
+        },
+        {
+          "C": 7,
+          "phase": 0,
+          "cycles": 26110,
+          "bad": 15,
+          "tx": 9,
+          "busy": 3,
+          "done": 6,
+          "glitch": 0,
+          "first_bad": 150,
+          "phase_name": "single_byte"
+        },
+        {
+          "C": 7,
+          "phase": 1,
+          "cycles": 8710,
+          "bad": 5,
+          "tx": 3,
+          "busy": 1,
+          "done": 2,
+          "glitch": 0,
+          "first_bad": 261370,
+          "phase_name": "start_held"
+        },
+        {
+          "C": 7,
+          "phase": 2,
+          "cycles": 8717,
+          "bad": 5,
+          "tx": 3,
+          "busy": 1,
+          "done": 2,
+          "glitch": 0,
+          "first_bad": 348330,
+          "phase_name": "start_while_busy"
+        },
+        {
+          "C": 7,
+          "phase": 3,
+          "cycles": 34795,
+          "bad": 3681,
+          "tx": 3312,
+          "busy": 368,
+          "done": 369,
+          "glitch": 0,
+          "first_bad": 435500,
+          "phase_name": "back_to_back"
+        },
+        {
+          "C": 7,
+          "phase": 4,
+          "cycles": 8729,
+          "bad": 8,
+          "tx": 6,
+          "busy": 1,
+          "done": 2,
+          "glitch": 0,
+          "first_bad": 783450,
+          "phase_name": "reset_mid_frame"
+        },
+        {
+          "C": 7,
+          "phase": 5,
+          "cycles": 8712,
+          "bad": 9,
+          "tx": 7,
+          "busy": 1,
+          "done": 2,
+          "glitch": 0,
+          "first_bad": 870800,
+          "phase_name": "reset_with_start"
+        },
+        {
+          "C": 7,
+          "phase": 6,
+          "cycles": 48705,
+          "bad": 3291,
+          "tx": 2349,
+          "busy": 507,
+          "done": 942,
+          "glitch": 0,
+          "first_bad": 958060,
+          "phase_name": "random"
+        },
+        {
+          "C": 868,
+          "phase": 0,
+          "cycles": 26110,
+          "bad": 15,
+          "tx": 9,
+          "busy": 3,
+          "done": 6,
+          "glitch": 0,
+          "first_bad": 8760,
+          "phase_name": "single_byte"
+        },
+        {
+          "C": 868,
+          "phase": 1,
+          "cycles": 8710,
+          "bad": 5,
+          "tx": 3,
+          "busy": 1,
+          "done": 2,
+          "glitch": 0,
+          "first_bad": 287200,
+          "phase_name": "start_held"
+        },
+        {
+          "C": 868,
+          "phase": 2,
+          "cycles": 8717,
+          "bad": 5,
+          "tx": 3,
+          "busy": 1,
+          "done": 2,
+          "glitch": 0,
+          "first_bad": 356940,
+          "phase_name": "start_while_busy"
+        },
+        {
+          "C": 868,
+          "phase": 3,
+          "cycles": 34795,
+          "bad": 41,
+          "tx": 36,
+          "busy": 4,
+          "done": 5,
+          "glitch": 0,
+          "first_bad": 444110,
+          "phase_name": "back_to_back"
+        },
+        {
+          "C": 868,
+          "phase": 4,
+          "cycles": 8729,
+          "bad": 7,
+          "tx": 5,
+          "busy": 1,
+          "done": 2,
+          "glitch": 0,
+          "first_bad": 800970,
+          "phase_name": "reset_mid_frame"
+        },
+        {
+          "C": 868,
+          "phase": 5,
+          "cycles": 8712,
+          "bad": 9,
+          "tx": 7,
+          "busy": 1,
+          "done": 2,
+          "glitch": 0,
+          "first_bad": 879410,
+          "phase_name": "reset_with_start"
+        },
+        {
+          "C": 868,
+          "phase": 6,
+          "cycles": 48705,
+          "bad": 27,
+          "tx": 23,
+          "busy": 2,
+          "done": 4,
+          "glitch": 0,
+          "first_bad": 1001680,
+          "phase_name": "random"
+        }
+      ],
+      "phases": {
+        "0": "single_byte",
+        "1": "start_held",
+        "2": "start_while_busy",
+        "3": "back_to_back",
+        "4": "reset_mid_frame",
+        "5": "reset_with_start",
+        "6": "random"
+      }
+    },
+    "summary": {
+      "cycles": 866868,
+      "bad_cycles": 65333,
+      "glitches": 0,
+      "cycle_accuracy": 0.92463327750015,
+      "passed": false,
+      "by_C": {
+        "2": {
+          "cycles": 144478,
+          "bad": 21595
+        },
+        "3": {
+          "cycles": 144478,
+          "bad": 15206
+        },
+        "4": {
+          "cycles": 144478,
+          "bad": 11769
+        },
+        "5": {
+          "cycles": 144478,
+          "bad": 9640
+        },
+        "7": {
+          "cycles": 144478,
+          "bad": 7014
+        },
+        "868": {
+          "cycles": 144478,
+          "bad": 109
+        }
+      },
+      "by_phase": {
+        "single_byte": {
+          "cycles": 156660,
+          "bad": 90
+        },
+        "start_held": {
+          "cycles": 52260,
+          "bad": 30
+        },
+        "start_while_busy": {
+          "cycles": 52302,
+          "bad": 30
+        },
+        "back_to_back": {
+          "cycles": 208770,
+          "bad": 36066
+        },
+        "reset_mid_frame": {
+          "cycles": 52374,
+          "bad": 52
+        },
+        "reset_with_start": {
+          "cycles": 52272,
+          "bad": 54
+        },
+        "random": {
+          "cycles": 292230,
+          "bad": 29011
+        }
+      },
+      "by_signal": {
+        "tx": 53229,
+        "busy": 8133,
+        "done": 12104,
+        "glitch": 0
+      },
+      "scenarios_passed": 0,
+      "scenarios_total": 7
+    },
+    "golden": {
+      "compiled": true,
+      "passed": false,
+      "errors": {
+        "2": 4622,
+        "3": 3459,
+        "4": 2807,
+        "5": 2307,
+        "7": 1702
+      }
+    }
+  }
+]

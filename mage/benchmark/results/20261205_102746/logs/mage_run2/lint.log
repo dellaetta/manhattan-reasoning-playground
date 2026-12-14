@@ -1,0 +1,18 @@
+%Warning-EOFNEWLINE: mage/MAGE/custom_tests/uart/runs/run2_editor_fix/output_uart_mage_0/custom_uart_tx/rtl.sv:104:10: Missing newline at end of file (POSIX 3.206).
+                                                                                                                                                                           : ... Suggest add newline.
+  104 | endmodule
+      |          ^
+                     ... For warning description see https://verilator.org/warn/EOFNEWLINE?v=5.054
+                     ... Use "/* verilator lint_off EOFNEWLINE */" and lint_on around source to disable this message.
+%Warning-DECLFILENAME: mage/MAGE/custom_tests/uart/runs/run2_editor_fix/output_uart_mage_0/custom_uart_tx/rtl.sv:1:8: Filename 'rtl' does not match MODULE name: 'TopModule'
+    1 | module TopModule #(
+      |        ^~~~~~~~~
+                       ... For warning description see https://verilator.org/warn/DECLFILENAME?v=5.054
+                       ... Use "/* verilator lint_off DECLFILENAME */" and lint_on around source to disable this message.
+%Warning-WIDTHTRUNC: mage/MAGE/custom_tests/uart/runs/run2_editor_fix/output_uart_mage_0/custom_uart_tx/rtl.sv:35:19: Operator ASSIGN expects 4 bits on the Assign RHS, but Assign RHS's DIV generates 32 or 20 bits.
+                                                                                                                                                                          : ... note: In instance 'TopModule'
+   35 |         bit_index = cycle_counter / CLKS_PER_BIT;
+      |                   ^
+                     ... For warning description see https://verilator.org/warn/WIDTHTRUNC?v=5.054
+                     ... Use "/* verilator lint_off WIDTHTRUNC */" and lint_on around source to disable this message.
+%Error: Exiting due to 3 warning(s)

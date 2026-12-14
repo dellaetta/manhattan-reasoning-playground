@@ -1,17 +1,15 @@
 # manhattan-reasoning-playground
 
-Hardware experiments built with the
-[Manhattan Reasoning Gym](https://github.com/ManhattanReasoning/manhattan-reasoning-gym)
-cloud FPGA SDK. Each project pairs an FPGA design written in
-Amaranth with a Python host program.
+Hardware experiments with LLM-generated and FPGA designs.
 
 ## Projects
 
 | Folder | What it does |
 |---|---|
-| [`sobel/`](sobel/) | Sobel edge detection on an image, computed on the FPGA and checked against OpenCV |
+| `sobel/` | Sobel edge detection on an image, computed on a cloud FPGA (Manhattan Reasoning Gym SDK, Amaranth) and checked against OpenCV |
+| `mage/` | MAGE, a multi-agent Verilog generator, vs. a single chatbot prompt on a UART transmitter spec, scored by an independent testbench |
 
 See each project's README for setup and commands.
 
 The `CLAUDE.md` files are design notes and instructions used with
-[Claude Code](https://claude.com/claude-code).
+Claude Code.

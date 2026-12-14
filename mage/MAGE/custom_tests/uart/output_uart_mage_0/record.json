@@ -1,0 +1,16 @@
+{
+    "task_id": "uart_tx",
+    "model": "claude-haiku-4-5",
+    "is_pass_self_tb": false,
+    "in_tokens": 105344,
+    "out_tokens": 22218,
+    "est_cost_usd": 0.2164,
+    "run_time": "0:03:18.995375",
+    "settings": {
+        "temperature": 0.85,
+        "top_p": 0.95,
+        "max_token": 16384,
+        "rtl_max_candidates": 5,
+        "sim_max_retry": 4
+    }
+}
