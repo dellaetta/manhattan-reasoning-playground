@@ -1,0 +1,60 @@
+{
+  "backend": "numpy",
+  "operation": "gray",
+  "details": {
+    "formula": "(1868 B + 9617 G + 4899 R + 8192) >> 14",
+    "weights": "0.114 B + 0.587 G + 0.299 R in 2^14 fixed point",
+    "vectorized": "whole frame per call, uint32 intermediates"
+  },
+  "input": {
+    "file": "video_prep/frames/bird_320x240.npy",
+    "sha256": "d3094596f904b027710772465ea65355fbefefbfa402af3a0bad5ddf9d63c3d8",
+    "shape": [
+      65,
+      240,
+      320,
+      3
+    ]
+  },
+  "output": {
+    "file": "video_processing/numpy/results/gray/bird_320x240.npy",
+    "sha256": "f587afa3e8cb2c644f024ebc2b238d299c01004206d21554b10f71020a6ee9e7",
+    "shape": [
+      65,
+      240,
+      320
+    ]
+  },
+  "vs_opencv": {
+    "reference": "video_processing/opencv/results/gray/bird_320x240.npy",
+    "skipped_border_px": 0,
+    "identical": false,
+    "max_abs_diff": 1,
+    "pixels_differing": 717,
+    "percent_differing": 0.014362980769230769
+  },
+  "timing": {
+    "frames": 65,
+    "repeats": 10,
+    "per_frame_ms": {
+      "median": 0.2152085,
+      "mean": 0.25233646769230766,
+      "min": 0.191666,
+      "max": 2.958416
+    },
+    "whole_video_ms": {
+      "median": 17.5937085,
+      "min": 14.038875,
+      "max": 22.2795
+    },
+    "fps_median": 4646.656614399524
+  },
+  "machine": {
+    "numpy_version": "2.5.5",
+    "python": "3.12.15",
+    "machine": "arm64",
+    "processor": "arm",
+    "system": "Darwin 24.1.0"
+  },
+  "run_at": "2026-12-15T17:06:04"
+}

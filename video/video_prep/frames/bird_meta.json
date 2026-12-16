@@ -1,0 +1,43 @@
+{
+  "source": {
+    "file": "bird.mov",
+    "sha256": "4551b01e9c2dc96fff6d3ef84aa9476c7aedd8bd7a599b91d87398322d8f59ef",
+    "width": 558,
+    "height": 576,
+    "fps": 30.421216848673946,
+    "frames_used": 65
+  },
+  "crop": {
+    "x": 1,
+    "y": 79,
+    "width": 556,
+    "height": 417
+  },
+  "resize": "cv2.INTER_AREA",
+  "layout": "uint8 BGR, shape (frames, height, width, 3)",
+  "opencv_version": "5.1.0",
+  "outputs": {
+    "160x120": {
+      "file": "bird_160x120.npy",
+      "shape": [
+        65,
+        120,
+        160,
+        3
+      ],
+      "bytes_per_frame": 57600,
+      "sha256": "6dee13406aa2792dd5cff1ae63830134b3e31bdc067da77cd5e384c716c3a3fd"
+    },
+    "320x240": {
+      "file": "bird_320x240.npy",
+      "shape": [
+        65,
+        240,
+        320,
+        3
+      ],
+      "bytes_per_frame": 230400,
+      "sha256": "d3094596f904b027710772465ea65355fbefefbfa402af3a0bad5ddf9d63c3d8"
+    }
+  }
+}

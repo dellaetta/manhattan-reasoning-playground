@@ -1,0 +1,654 @@
+{
+  "backend": "fpga",
+  "operation": "gray",
+  "details": {
+    "formula": "(1868 B + 9617 G + 4899 R + 8192) >> 14 (same as numpy/gray.py)",
+    "design": "video_processing/fpga/gray/design.v",
+    "top": "fpga_gray",
+    "packing": "in: frame bytes 4 per word (4 px per 3 words); out: 4 gray px per word",
+    "upload": "app.write fixed_address"
+  },
+  "input": {
+    "file": "video_prep/frames/bird_160x120.npy",
+    "sha256": "6dee13406aa2792dd5cff1ae63830134b3e31bdc067da77cd5e384c716c3a3fd",
+    "shape": [
+      65,
+      120,
+      160,
+      3
+    ]
+  },
+  "output": {
+    "file": "video_processing/fpga/results/gray/bird_160x120.npy",
+    "sha256": "df0782c17a47f747b070e38b82fb9e0ee1d9a46c001e4194e96050a234325158",
+    "shape": [
+      65,
+      120,
+      160
+    ]
+  },
+  "vs_numpy": {
+    "reference": "video_processing/numpy/results/gray/bird_160x120.npy",
+    "identical": true,
+    "max_abs_diff": 0,
+    "pixels_differing": 0,
+    "percent_differing": 0.0
+  },
+  "vs_opencv": {
+    "reference": "video_processing/opencv/results/gray/bird_160x120.npy",
+    "identical": false,
+    "max_abs_diff": 1,
+    "pixels_differing": 153,
+    "percent_differing": 0.012259615384615384
+  },
+  "timing": {
+    "frames": 65,
+    "median_ms": {
+      "total_ms": 2398.8916670000435,
+      "upload_ms": 2180.4842919998464,
+      "compute_ms": 0.28806,
+      "download_ms": 41.734292000001005,
+      "control_ms": 117.68974999995407
+    },
+    "per_frame": [
+      {
+        "total_ms": 1878.8308749999487,
+        "upload_ms": 1733.7376660000245,
+        "download_ms": 28.837499999781357,
+        "control_ms": 116.24137500007237,
+        "compute_ms": 0.28806,
+        "cycles": 14403,
+        "status_polls": 1
+      },
+      {
+        "total_ms": 2142.54554199988,
+        "upload_ms": 1994.6905000001607,
+        "download_ms": 31.6992499999742,
+        "control_ms": 116.14675099986016,
+        "compute_ms": 0.28806,
+        "cycles": 14403,
+        "status_polls": 1
+      },
+      {
+        "total_ms": 1978.7049999999908,
+        "upload_ms": 1845.4884170000696,
+        "download_ms": 31.073458000037135,
+        "control_ms": 102.12275000003501,
+        "compute_ms": 0.28806,
+        "cycles": 14403,
+        "status_polls": 1
+      },
+      {
+        "total_ms": 2134.883625000157,
+        "upload_ms": 1980.9455830002207,
+        "download_ms": 39.31729100008852,
+        "control_ms": 114.61058400004731,
+        "compute_ms": 0.28806,
+        "cycles": 14403,
+        "status_polls": 1
+      },
+      {
+        "total_ms": 1990.0743329999386,
+        "upload_ms": 1862.706750000143,
+        "download_ms": 28.406083000163562,
+        "control_ms": 98.93025099995612,
+        "compute_ms": 0.28806,
+        "cycles": 14403,
+        "status_polls": 1
+      },
+      {
+        "total_ms": 1908.0532909999874,
+        "upload_ms": 1794.1453339999498,
+        "download_ms": 28.59525000008034,
+        "control_ms": 85.30429200004619,
+        "compute_ms": 0.28806,
+        "cycles": 14403,
+        "status_polls": 1
+      },
+      {
+        "total_ms": 1929.467958000032,
+        "upload_ms": 1807.7059999998255,
+        "download_ms": 29.77633299997251,
+        "control_ms": 91.97050000011586,
+        "compute_ms": 0.28806,
+        "cycles": 14403,
+        "status_polls": 1
+      },
+      {
+        "total_ms": 2258.0369169997994,
+        "upload_ms": 2114.263666999932,
+        "download_ms": 36.36620900010712,
+        "control_ms": 107.40400000008776,
+        "compute_ms": 0.28806,
+        "cycles": 14403,
+        "status_polls": 1
+      },
+      {
+        "total_ms": 2503.7379170000804,
+        "upload_ms": 2350.2082499999233,
+        "download_ms": 32.064250000075845,
+        "control_ms": 121.45820899991122,
+        "compute_ms": 0.28806,
+        "cycles": 14403,
+        "status_polls": 1
+      },
+      {
+        "total_ms": 2581.206249999923,
+        "upload_ms": 2434.3384590001733,
+        "download_ms": 29.172958999879484,
+        "control_ms": 117.68974999995407,
+        "compute_ms": 0.28806,
+        "cycles": 14403,
+        "status_polls": 1
+      },
+      {
+        "total_ms": 2116.3964170000327,
+        "upload_ms": 1966.1476670000866,
+        "download_ms": 26.348709000103554,
+        "control_ms": 123.8927499998681,
+        "compute_ms": 0.28806,
+        "cycles": 14403,
+        "status_polls": 1
+      },
+      {
+        "total_ms": 1966.7943330000526,
+        "upload_ms": 1846.1814580000464,
+        "download_ms": 31.55587499986723,
+        "control_ms": 89.03816800011555,
+        "compute_ms": 0.28806,
+        "cycles": 14403,
+        "status_polls": 1
+      },
+      {
+        "total_ms": 2319.0954579999925,
+        "upload_ms": 2113.5224160000234,
+        "download_ms": 69.83962499998597,
+        "control_ms": 135.72358400006124,
+        "compute_ms": 0.28806,
+        "cycles": 14403,
+        "status_polls": 1
+      },
+      {
+        "total_ms": 2380.8160000000953,
+        "upload_ms": 2180.4842919998464,
+        "download_ms": 27.84766599984323,
+        "control_ms": 172.47329199994965,
+        "compute_ms": 0.28806,
+        "cycles": 14403,
+        "status_polls": 1
+      },
+      {
+        "total_ms": 2045.1157919999332,
+        "upload_ms": 1910.5905420001363,
+        "download_ms": 32.690125000044645,
+        "control_ms": 101.82729100006327,
+        "compute_ms": 0.28806,
+        "cycles": 14403,
+        "status_polls": 1
+      },
+      {
+        "total_ms": 2572.0130419999805,
+        "upload_ms": 2297.323916999858,
+        "download_ms": 35.79775000002883,
+        "control_ms": 238.88441699978102,
+        "compute_ms": 0.28806,
+        "cycles": 14403,
+        "status_polls": 1
+      },
+      {
+        "total_ms": 1896.041250000053,
+        "upload_ms": 1760.1909580000665,
+        "download_ms": 41.712540999924386,
+        "control_ms": 94.13212499998735,
+        "compute_ms": 0.28806,
+        "cycles": 14403,
+        "status_polls": 1
+      },
+      {
+        "total_ms": 2066.9241249997867,
+        "upload_ms": 1919.8116249999657,
+        "download_ms": 37.59045800006788,
+        "control_ms": 109.51433300010649,
+        "compute_ms": 0.28806,
+        "cycles": 14403,
+        "status_polls": 1
+      },
+      {
+        "total_ms": 2017.2718750000058,
+        "upload_ms": 1876.1267499999121,
+        "download_ms": 29.97829100013405,
+        "control_ms": 111.15845900008026,
+        "compute_ms": 0.28806,
+        "cycles": 14403,
+        "status_polls": 1
+      },
+      {
+        "total_ms": 1847.5605000000996,
+        "upload_ms": 1714.006708999932,
+        "download_ms": 32.84616699988874,
+        "control_ms": 100.70141600021998,
+        "compute_ms": 0.28806,
+        "cycles": 14403,
+        "status_polls": 1
+      },
+      {
+        "total_ms": 2235.7840829999986,
+        "upload_ms": 1952.4127500001214,
+        "download_ms": 41.734292000001005,
+        "control_ms": 241.62916600016615,
+        "compute_ms": 0.28806,
+        "cycles": 14403,
+        "status_polls": 1
+      },
+      {
+        "total_ms": 2288.540125000054,
+        "upload_ms": 2126.1232090000703,
+        "download_ms": 29.701667000153975,
+        "control_ms": 132.70970800022042,
+        "compute_ms": 0.28806,
+        "cycles": 14403,
+        "status_polls": 1
+      },
+      {
+        "total_ms": 2227.0463330000894,
+        "upload_ms": 2062.552708999874,
+        "download_ms": 38.63333300000704,
+        "control_ms": 125.85033300001669,
+        "compute_ms": 0.28806,
+        "cycles": 14403,
+        "status_polls": 1
+      },
+      {
+        "total_ms": 2805.5664589999196,
+        "upload_ms": 2663.218458000074,
+        "download_ms": 28.214374999834035,
+        "control_ms": 114.1179999999622,
+        "compute_ms": 0.28806,
+        "cycles": 14403,
+        "status_polls": 1
+      },
+      {
+        "total_ms": 2202.6087089998327,
+        "upload_ms": 2015.6849170000442,
+        "download_ms": 29.54033400010303,
+        "control_ms": 157.3678759998529,
+        "compute_ms": 0.28806,
+        "cycles": 14403,
+        "status_polls": 1
+      },
+      {
+        "total_ms": 2226.1599579999256,
+        "upload_ms": 2061.430832999804,
+        "download_ms": 43.21891700010383,
+        "control_ms": 121.48549999983516,
+        "compute_ms": 0.28806,
+        "cycles": 14403,
+        "status_polls": 1
+      },
+      {
+        "total_ms": 2210.6732920001377,
+        "upload_ms": 2047.466500000155,
+        "download_ms": 39.51583399998526,
+        "control_ms": 123.6847489997217,
+        "compute_ms": 0.28806,
+        "cycles": 14403,
+        "status_polls": 1
+      },
+      {
+        "total_ms": 2048.736624999947,
+        "upload_ms": 1882.0997079999415,
+        "download_ms": 27.861999999913678,
+        "control_ms": 138.767166000207,
+        "compute_ms": 0.28806,
+        "cycles": 14403,
+        "status_polls": 1
+      },
+      {
+        "total_ms": 2133.162957999957,
+        "upload_ms": 1989.700707999873,
+        "download_ms": 29.884625000022425,
+        "control_ms": 113.57054099994457,
+        "compute_ms": 0.28806,
+        "cycles": 14403,
+        "status_polls": 1
+      },
+      {
+        "total_ms": 1983.2757079998373,
+        "upload_ms": 1834.769124999866,
+        "download_ms": 52.40304200015089,
+        "control_ms": 96.09554200005732,
+        "compute_ms": 0.28806,
+        "cycles": 14403,
+        "status_polls": 1
+      },
+      {
+        "total_ms": 2463.410291000173,
+        "upload_ms": 2317.966374999969,
+        "download_ms": 34.90870899986476,
+        "control_ms": 110.52495899980386,
+        "compute_ms": 0.28806,
+        "cycles": 14403,
+        "status_polls": 1
+      },
+      {
+        "total_ms": 2154.476749999958,
+        "upload_ms": 2003.486415999987,
+        "download_ms": 35.989291999840134,
+        "control_ms": 114.98408300008123,
+        "compute_ms": 0.28806,
+        "cycles": 14403,
+        "status_polls": 1
+      },
+      {
+        "total_ms": 2597.350666000011,
+        "upload_ms": 2364.300250000042,
+        "download_ms": 83.6069999998017,
+        "control_ms": 149.43495800002893,
+        "compute_ms": 0.28806,
+        "cycles": 14403,
+        "status_polls": 1
+      },
+      {
+        "total_ms": 2462.708417000158,
+        "upload_ms": 2288.5208330001205,
+        "download_ms": 62.08566600002996,
+        "control_ms": 112.09533400005967,
+        "compute_ms": 0.28806,
+        "cycles": 14403,
+        "status_polls": 1
+      },
+      {
+        "total_ms": 2409.1370839998945,
+        "upload_ms": 2244.375167000044,
+        "download_ms": 48.37512499989316,
+        "control_ms": 116.38120800012075,
+        "compute_ms": 0.28806,
+        "cycles": 14403,
+        "status_polls": 1
+      },
+      {
+        "total_ms": 2895.7149589998608,
+        "upload_ms": 2754.0419160000056,
+        "download_ms": 37.03479199998583,
+        "control_ms": 104.6232499998041,
+        "compute_ms": 0.28806,
+        "cycles": 14403,
+        "status_polls": 1
+      },
+      {
+        "total_ms": 2398.8916670000435,
+        "upload_ms": 2250.8420420001585,
+        "download_ms": 24.232499999925494,
+        "control_ms": 123.80987399978949,
+        "compute_ms": 0.28806,
+        "cycles": 14403,
+        "status_polls": 1
+      },
+      {
+        "total_ms": 4802.170208000007,
+        "upload_ms": 4684.362040999986,
+        "download_ms": 34.6289159999742,
+        "control_ms": 83.16116700007115,
+        "compute_ms": 0.28806,
+        "cycles": 14403,
+        "status_polls": 1
+      },
+      {
+        "total_ms": 17085.579583000028,
+        "upload_ms": 16514.783374999977,
+        "download_ms": 203.07158300010997,
+        "control_ms": 367.7160839999942,
+        "compute_ms": 0.28806,
+        "cycles": 14403,
+        "status_polls": 1
+      },
+      {
+        "total_ms": 2836.3200000001143,
+        "upload_ms": 2632.273040999962,
+        "download_ms": 64.57666699998299,
+        "control_ms": 139.46166599976095,
+        "compute_ms": 0.28806,
+        "cycles": 14403,
+        "status_polls": 1
+      },
+      {
+        "total_ms": 3717.44191699986,
+        "upload_ms": 3323.1749579999814,
+        "download_ms": 133.7071670000114,
+        "control_ms": 260.5439159999605,
+        "compute_ms": 0.28806,
+        "cycles": 14403,
+        "status_polls": 1
+      },
+      {
+        "total_ms": 3315.3585829998065,
+        "upload_ms": 3073.4817910001766,
+        "download_ms": 97.75999999988016,
+        "control_ms": 144.10916700012422,
+        "compute_ms": 0.28806,
+        "cycles": 14403,
+        "status_polls": 1
+      },
+      {
+        "total_ms": 5626.6994580000755,
+        "upload_ms": 5473.774167000101,
+        "download_ms": 65.61320800005888,
+        "control_ms": 87.30316600031074,
+        "compute_ms": 0.28806,
+        "cycles": 14403,
+        "status_polls": 1
+      },
+      {
+        "total_ms": 2204.0119170001162,
+        "upload_ms": 2000.406749999911,
+        "download_ms": 85.65345800002433,
+        "control_ms": 117.93441600002552,
+        "compute_ms": 0.28806,
+        "cycles": 14403,
+        "status_polls": 1
+      },
+      {
+        "total_ms": 2199.241708000045,
+        "upload_ms": 2062.935624999909,
+        "download_ms": 44.030958000121245,
+        "control_ms": 92.25695799977984,
+        "compute_ms": 0.28806,
+        "cycles": 14403,
+        "status_polls": 1
+      },
+      {
+        "total_ms": 2205.524250000053,
+        "upload_ms": 2048.670624999886,
+        "download_ms": 46.56550000004245,
+        "control_ms": 110.26391599989438,
+        "compute_ms": 0.28806,
+        "cycles": 14403,
+        "status_polls": 1
+      },
+      {
+        "total_ms": 2922.67425,
+        "upload_ms": 2756.7417499999465,
+        "download_ms": 51.14841600016007,
+        "control_ms": 114.777125000046,
+        "compute_ms": 0.28806,
+        "cycles": 14403,
+        "status_polls": 1
+      },
+      {
+        "total_ms": 2179.3565830000716,
+        "upload_ms": 1993.6567500001274,
+        "download_ms": 40.72304100009205,
+        "control_ms": 144.95974999999817,
+        "compute_ms": 0.28806,
+        "cycles": 14403,
+        "status_polls": 1
+      },
+      {
+        "total_ms": 2374.8150420001366,
+        "upload_ms": 2158.799125000087,
+        "download_ms": 67.90625000007822,
+        "control_ms": 148.10158300019793,
+        "compute_ms": 0.28806,
+        "cycles": 14403,
+        "status_polls": 1
+      },
+      {
+        "total_ms": 2465.4967500000566,
+        "upload_ms": 2273.2412080001723,
+        "download_ms": 55.71787500002756,
+        "control_ms": 136.5256669998871,
+        "compute_ms": 0.28806,
+        "cycles": 14403,
+        "status_polls": 1
+      },
+      {
+        "total_ms": 3043.61512499986,
+        "upload_ms": 2839.2494999998235,
+        "download_ms": 75.58366700004626,
+        "control_ms": 128.7749589998839,
+        "compute_ms": 0.28806,
+        "cycles": 14403,
+        "status_polls": 1
+      },
+      {
+        "total_ms": 2921.522166999921,
+        "upload_ms": 2734.897750000073,
+        "download_ms": 77.18370800012053,
+        "control_ms": 109.42466699998477,
+        "compute_ms": 0.28806,
+        "cycles": 14403,
+        "status_polls": 1
+      },
+      {
+        "total_ms": 2560.408458999973,
+        "upload_ms": 2287.083124999981,
+        "download_ms": 96.92629100004524,
+        "control_ms": 176.39112599999862,
+        "compute_ms": 0.28806,
+        "cycles": 14403,
+        "status_polls": 1
+      },
+      {
+        "total_ms": 2741.818250000051,
+        "upload_ms": 2574.0311249999195,
+        "download_ms": 68.41745899987473,
+        "control_ms": 99.35733400016034,
+        "compute_ms": 0.28806,
+        "cycles": 14403,
+        "status_polls": 1
+      },
+      {
+        "total_ms": 2476.009083000008,
+        "upload_ms": 2165.137333000075,
+        "download_ms": 157.55733299988606,
+        "control_ms": 153.3086239999193,
+        "compute_ms": 0.28806,
+        "cycles": 14403,
+        "status_polls": 1
+      },
+      {
+        "total_ms": 2665.274542000134,
+        "upload_ms": 2435.045041999956,
+        "download_ms": 114.839209000138,
+        "control_ms": 115.37983400012308,
+        "compute_ms": 0.28806,
+        "cycles": 14403,
+        "status_polls": 1
+      },
+      {
+        "total_ms": 2453.418499999998,
+        "upload_ms": 2236.816249999947,
+        "download_ms": 109.68037500015271,
+        "control_ms": 106.91058400016118,
+        "compute_ms": 0.28806,
+        "cycles": 14403,
+        "status_polls": 1
+      },
+      {
+        "total_ms": 2621.7030420000356,
+        "upload_ms": 2364.336500000036,
+        "download_ms": 111.63095799997791,
+        "control_ms": 145.72679200000493,
+        "compute_ms": 0.28806,
+        "cycles": 14403,
+        "status_polls": 1
+      },
+      {
+        "total_ms": 3145.014417000084,
+        "upload_ms": 2823.950416000116,
+        "download_ms": 186.585832999981,
+        "control_ms": 134.4709590000548,
+        "compute_ms": 0.28806,
+        "cycles": 14403,
+        "status_polls": 1
+      },
+      {
+        "total_ms": 2680.087749999984,
+        "upload_ms": 2404.657000000043,
+        "download_ms": 124.24683299991557,
+        "control_ms": 151.17654100004074,
+        "compute_ms": 0.28806,
+        "cycles": 14403,
+        "status_polls": 1
+      },
+      {
+        "total_ms": 2474.7847080000156,
+        "upload_ms": 2243.5771660000228,
+        "download_ms": 82.3091669999485,
+        "control_ms": 148.88554200001636,
+        "compute_ms": 0.28806,
+        "cycles": 14403,
+        "status_polls": 1
+      },
+      {
+        "total_ms": 3005.7321250001223,
+        "upload_ms": 2690.7634159999816,
+        "download_ms": 176.55941600014557,
+        "control_ms": 138.38962499971785,
+        "compute_ms": 0.28806,
+        "cycles": 14403,
+        "status_polls": 1
+      },
+      {
+        "total_ms": 2725.834834000125,
+        "upload_ms": 2383.635416000061,
+        "download_ms": 209.51758399996834,
+        "control_ms": 132.67495800005236,
+        "compute_ms": 0.28806,
+        "cycles": 14403,
+        "status_polls": 1
+      },
+      {
+        "total_ms": 3319.8438340000394,
+        "upload_ms": 3172.004958999878,
+        "download_ms": 44.82045799977641,
+        "control_ms": 102.99337499964167,
+        "compute_ms": 0.28806,
+        "cycles": 14403,
+        "status_polls": 1
+      },
+      {
+        "total_ms": 3250.442416999931,
+        "upload_ms": 3028.705542000125,
+        "download_ms": 47.90899999989051,
+        "control_ms": 173.8178739999512,
+        "compute_ms": 0.28806,
+        "cycles": 14403,
+        "status_polls": 1
+      }
+    ],
+    "fps_median_total": 0.41685917449142645
+  },
+  "board": {
+    "target": "board",
+    "design_clock_hz": 50000000.0,
+    "clock_hz_used": 50000000.0,
+    "firmware_protocol": 2,
+    "read_fifo": true,
+    "link_mbps": 100,
+    "upload_method": "app.write fixed_address",
+    "host": "Darwin arm64",
+    "sdk_version": "0.8.0"
+  },
+  "run_at": "2026-12-15T18:15:44"
+}

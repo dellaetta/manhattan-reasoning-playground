@@ -1,0 +1,3 @@
+backend,operation,size,frames,repeats,per_frame_median_ms,per_frame_min_ms,whole_video_median_ms,fps_median,threads,input_sha256,output_sha256
+opencv,gray,160x120,65,10,0.003667,0.003458,0.313709,272702.5,8,6dee13406aa2792dd5cff1ae63830134b3e31bdc067da77cd5e384c716c3a3fd,28d4f7e43a7797218eb88f4fea71d59f09108234d1214fb436d2dca13542bcac
+opencv,gray,320x240,65,10,0.018500,0.012166,2.522104,54054.1,8,d3094596f904b027710772465ea65355fbefefbfa402af3a0bad5ddf9d63c3d8,588c0b0152c4d326c826a3a9617e48e699e3540b5e28dcc34e67a3eab8b4fa38

@@ -1,0 +1,18 @@
+task,source,kind,per_frame_ms,threads
+gray,OpenCV (8 threads),compute,0.003667,8
+gray,OpenCV (1 thread),compute,0.003666,1
+gray,NumPy,compute,0.046562,1
+gray,FPGA unfused,end to end,2398.891667,1
+gray,FPGA unfused,compute,0.288060,
+sobel,OpenCV (8 threads),compute,0.028416,8
+sobel,OpenCV (1 thread),compute,0.029541,1
+sobel,NumPy,compute,0.072583,1
+sobel,FPGA unfused,end to end,780.180542,1
+sobel,FPGA unfused,compute,0.098480,
+bgr_to_sobel,OpenCV (8 threads),compute (sum of steps),0.032083,8
+bgr_to_sobel,OpenCV (1 thread),compute (sum of steps),0.033207,1
+bgr_to_sobel,NumPy,compute (sum of steps),0.119145,1
+bgr_to_sobel,FPGA unfused,compute,0.386540,
+bgr_to_sobel,FPGA fused,compute,0.026740,
+bgr_to_sobel,FPGA unfused,end to end,3179.072209,
+bgr_to_sobel,FPGA fused,end to end,2565.151583,

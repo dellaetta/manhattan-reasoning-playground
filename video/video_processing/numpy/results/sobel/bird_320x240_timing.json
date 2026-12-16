@@ -1,0 +1,60 @@
+{
+  "backend": "numpy",
+  "operation": "sobel",
+  "details": {
+    "formula": "min(|Gx| + |Gy|, 255), 3x3 Sobel kernels, int16 intermediates",
+    "border": "np.pad mode='reflect' (= OpenCV BORDER_REFLECT_101), so borders should match too",
+    "vectorized": "whole frame per call, array slicing",
+    "input_from": "opencv"
+  },
+  "input": {
+    "file": "video_processing/opencv/results/gray/bird_320x240.npy",
+    "sha256": "588c0b0152c4d326c826a3a9617e48e699e3540b5e28dcc34e67a3eab8b4fa38",
+    "shape": [
+      65,
+      240,
+      320
+    ]
+  },
+  "output": {
+    "file": "video_processing/numpy/results/sobel/bird_320x240.npy",
+    "sha256": "754dee38af930cadc2b17c2bcc3179d57a6779c6d4ca192e8c06c6ab6b4f1b9d",
+    "shape": [
+      65,
+      240,
+      320
+    ]
+  },
+  "vs_opencv": {
+    "reference": "video_processing/opencv/results/sobel/bird_320x240.npy",
+    "skipped_border_px": 0,
+    "identical": true,
+    "max_abs_diff": 0,
+    "pixels_differing": 0,
+    "percent_differing": 0.0
+  },
+  "timing": {
+    "frames": 65,
+    "repeats": 10,
+    "per_frame_ms": {
+      "median": 0.188708,
+      "mean": 0.26131356615384616,
+      "min": 0.164,
+      "max": 10.402541
+    },
+    "whole_video_ms": {
+      "median": 13.6848545,
+      "min": 12.929083,
+      "max": 45.32775
+    },
+    "fps_median": 5299.192403077771
+  },
+  "machine": {
+    "numpy_version": "2.5.5",
+    "python": "3.12.15",
+    "machine": "arm64",
+    "processor": "arm",
+    "system": "Darwin 24.1.0"
+  },
+  "run_at": "2026-12-15T17:06:12"
+}

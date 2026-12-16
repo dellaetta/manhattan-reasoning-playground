@@ -1,0 +1,2 @@
+backend,operation,size,frames,repeats,per_frame_median_ms,per_frame_min_ms,whole_video_median_ms,fps_median,threads,vs_opencv_max_diff,vs_opencv_pct_differing,input_sha256,output_sha256,upload_median_ms,compute_median_ms,download_median_ms,control_median_ms,vs_numpy_identical
+fpga,sobel,160x120,65,1,780.180542,705.310167,64293.979838,1.282,1,0,0.0000,28d4f7e43a7797218eb88f4fea71d59f09108234d1214fb436d2dca13542bcac,8352ff54c5405f85dcbad3ca4e10db97e4a576a7d7aa2540275e4b703a88fe1f,654.025,0.098480,29.855,92.979,True

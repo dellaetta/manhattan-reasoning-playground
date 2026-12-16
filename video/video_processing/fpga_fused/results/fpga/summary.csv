@@ -1,0 +1,2 @@
+backend,operation,size,frames,repeats,per_frame_median_ms,per_frame_min_ms,whole_video_median_ms,fps_median,threads,vs_opencv_max_diff,vs_opencv_pct_differing,input_sha256,output_sha256,upload_median_ms,compute_median_ms,download_median_ms,control_median_ms,vs_numpy_identical,retries
+fpga_fused,bgr_to_sobel,160x120,65,1,2565.151583,2402.321459,172222.473416,0.390,1,4,0.0540,6dee13406aa2792dd5cff1ae63830134b3e31bdc067da77cd5e384c716c3a3fd,bd119d645a43a364a2112a94a5e16e99441b350e5e3b146f990ffd40f9c68f82,2404.171,0.026740,48.918,107.254,True,0

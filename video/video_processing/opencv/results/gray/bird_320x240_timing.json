@@ -1,0 +1,53 @@
+{
+  "backend": "opencv",
+  "operation": "gray",
+  "details": {
+    "call": "cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)",
+    "weights": "0.299 R + 0.587 G + 0.114 B (OpenCV fixed point)"
+  },
+  "input": {
+    "file": "video_prep/frames/bird_320x240.npy",
+    "sha256": "d3094596f904b027710772465ea65355fbefefbfa402af3a0bad5ddf9d63c3d8",
+    "shape": [
+      65,
+      240,
+      320,
+      3
+    ]
+  },
+  "output": {
+    "file": "video_processing/opencv/results/gray/bird_320x240.npy",
+    "sha256": "588c0b0152c4d326c826a3a9617e48e699e3540b5e28dcc34e67a3eab8b4fa38",
+    "shape": [
+      65,
+      240,
+      320
+    ]
+  },
+  "timing": {
+    "frames": 65,
+    "repeats": 10,
+    "per_frame_ms": {
+      "median": 0.017875,
+      "mean": 0.01809719076923077,
+      "min": 0.012208,
+      "max": 0.090208
+    },
+    "whole_video_ms": {
+      "median": 1.860354,
+      "min": 1.622125,
+      "max": 2.051042
+    },
+    "fps_median": 55944.055944055945
+  },
+  "machine": {
+    "opencv_version": "5.1.0",
+    "opencv_threads": 1,
+    "numpy_version": "2.5.5",
+    "python": "3.12.15",
+    "machine": "arm64",
+    "processor": "arm",
+    "system": "Darwin 24.1.0"
+  },
+  "run_at": "2026-12-15T20:00:58"
+}
